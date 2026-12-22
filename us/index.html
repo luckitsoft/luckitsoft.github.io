@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powerball LUCKit · Rare Pattern Filter Number Picker</title>
+<meta name="description" content="Filter all 292,201,338 Powerball combinations, preview your picks on a playslip, scan paper tickets on your phone and check them against past draws.">
+<link rel="canonical" href="https://luckitsoft.github.io/us/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luckitsoft.github.io/us/">
+<meta property="og:title" content="Powerball LUCKit · Rare Pattern Filter Number Picker">
+<meta property="og:description" content="Filter all 292,201,338 Powerball combinations, preview your picks on a playslip, scan paper tickets on your phone and check them against past draws.">
+<meta property="og:image" content="https://luckitsoft.github.io/us/img/tablet-main.png">
+<link rel="icon" href="./img/logo.svg" type="image/svg+xml">
+<style>
+:root{
+ --navy:#0f1b4c;
+ --navy2:#1b2f7a;
+ --blue:#1c2b72;
+ --blue2:#32438a;
+ --soft:#edf2ff;
+ --gold:#f6b500;
+ --gold2:#ffd34d;
+ --pb:#d62828;
+ --bg:#f2f4f9;
+ --card:#ffffff;
+ --ink:#15203b;
+ --muted:#566482;
+ --line:#e3e9f4;
+ --shadow:0 14px 36px -18px rgba(15,27,76,.22),0 2px 6px rgba(15,27,76,.06);
+ --radius:22px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font:16px/1.68 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased;
+ overflow-x:clip;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-decoration:none}
+
+/* ── Top Navigation ── */
+.nav{
+ position:sticky;top:0;z-index:20;
+ background:rgba(255,255,255,.88);
+ backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--line);
+}
+.nav-in{
+ max-width:1120px;margin:0 auto;padding:12px max(4vw,16px);
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}
+.brand .wm b{color:var(--blue);font-weight:800}
+.brand .wm i{font-style:italic;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{
+ color:var(--muted);font-size:14px;font-weight:600;
+ padding:7px 12px;border-radius:10px;transition:background .15s,color .15s;
+}
+.nav-links a:hover{background:var(--soft);color:var(--blue)}
+.nav-links a.pill{background:var(--soft);color:var(--blue)}
+@media(max-width:720px){
+ .nav-links a.hide-sm{display:none}
+}
+
+/* ── Hero ── */
+.hero{
+ background:radial-gradient(ellipse 53% 117% at 89% 19%,#ffcf57 0%,#e29026 16%,#834544 35%,#38264c 57%,transparent 79%),linear-gradient(125deg,#0b1238,#182665 76%,#101a4a);
+ color:#fff;
+ padding:clamp(40px,5.5vw,68px) max(4vw,16px) clamp(56px,6.5vw,78px);
+ position:relative;
+ overflow:hidden;
+}
+.hero:before{content:"";position:absolute;pointer-events:none;inset:-35% -22% -20% 40%;background:repeating-radial-gradient(ellipse 48% 33% at center,transparent 0 11%,#fff0b32b 11.15%,transparent 11.45% 17%);mask-image:radial-gradient(ellipse closest-side,#000 52%,transparent 99%);transform:rotate(-26deg)}
+.hero-in{position:relative;
+ max-width:1120px;margin:0 auto;
+ display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+ gap:clamp(28px,5vw,56px);align-items:center;
+}
+.app-badge{
+ display:inline-flex;align-items:center;gap:10px;
+ background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
+ padding:6px 14px 6px 8px;border-radius:999px;
+ font-size:13.5px;font-weight:600;color:#e6ecff;margin-bottom:20px;
+}
+.app-badge img{width:26px;height:26px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.app-badge b{color:var(--gold2);font-weight:700}
+.hero h1{
+ font-size:clamp(30px,4.6vw,48px);line-height:1.18;font-weight:900;
+ letter-spacing:-.03em;margin:0 0 18px;word-break:keep-all;
+}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero-lead{
+ font-size:clamp(15.5px,1.8vw,18px);color:#d7e1ff;
+ margin:0 0 28px;max-width:52ch;word-break:keep-all;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ padding:13px 22px;border-radius:13px;font-weight:700;font-size:15px;
+ transition:transform .15s,background .15s,box-shadow .15s;cursor:pointer;border:0;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,#ffd34d,#f5b200);color:#121b3d;box-shadow:0 10px 24px -10px rgba(246,181,0,.65)}
+.btn-glass{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.24)}
+.btn-glass:hover{background:rgba(255,255,255,.2)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px -12px rgba(28,43,114,.6)}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero-meta{font-size:13px;color:rgba(215,225,255,.8);display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:22px}
+.store-badges{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.store-btn{
+ display:inline-flex;align-items:center;gap:11px;
+ padding:10px 18px 10px 14px;border-radius:14px;min-width:176px;
+ background:rgba(7,13,34,.72);color:#fff;
+ border:1px solid rgba(255,255,255,.24);
+ box-shadow:0 12px 26px -14px rgba(4,8,26,.7);
+ transition:transform .15s,background .15s,border-color .15s;
+}
+a.store-btn:hover{transform:translateY(-2px);background:rgba(7,13,34,.92);border-color:rgba(255,211,77,.65)}
+.store-btn svg{width:26px;height:26px;flex:none}
+.store-btn .sb-txt{display:flex;flex-direction:column;text-align:left;line-height:1.18}
+.store-btn .sb-sub{font-size:11px;font-weight:600;color:rgba(215,225,255,.78);letter-spacing:.01em}
+.store-btn .sb-name{font-size:16px;font-weight:800;letter-spacing:-.01em}
+
+.hero-visual{
+ display:flex;justify-content:center;align-items:center;position:relative;
+}
+.phone-frame{
+ width:min(100%,290px);
+ background:#0d1428;border-radius:36px;padding:10px;
+ box-shadow:0 30px 70px -22px rgba(5,10,34,.75),0 0 0 1px rgba(255,255,255,.15);
+ position:relative;z-index:2;
+}
+.phone-frame img{border-radius:26px;width:100%;cursor:zoom-in}
+.phone-float{
+ width:188px;
+ background:#0d1428;border-radius:26px;padding:7px;
+ box-shadow:0 24px 50px -18px rgba(5,10,34,.7),0 0 0 1px rgba(255,255,255,.16);
+ position:absolute;right:-10px;bottom:-14px;z-index:3;
+}
+.phone-float img{border-radius:19px;width:100%;cursor:zoom-in}
+@media(max-width:900px){
+ .hero{background:radial-gradient(ellipse 75% 48% at 93% 82%,#ffce58,#b75e28 32%,#4a2c50 63%,transparent 97%),linear-gradient(150deg,#0b133c,#1c2b72)}
+ .hero:before{inset:43% -60% -4% -20%}
+ .hero-in{grid-template-columns:1fr;text-align:center}
+ .hero-lead{margin-inline:auto}
+ .hero-cta,.hero-meta,.store-badges{justify-content:center}
+ .phone-float{right:max(0px,calc(50% - 210px))}
+}
+@media(max-width:480px){
+ .store-badges{gap:8px}
+ .store-btn{min-width:0;flex:1;justify-content:center;gap:6px;padding:11px 4px}
+ .store-btn svg{width:21px;height:21px}
+ .store-btn .sb-sub{font-size:10px;white-space:nowrap}
+ .hero-cta{gap:7px}
+ .hero-cta .btn{font-size:clamp(11px,3.35vw,14px);padding:12px 2.5vw}
+ .hero h1{font-size:clamp(22px,7.4vw,33px)}
+ .hero-lead{font-size:15px;text-wrap:balance}
+ .app-badge{font-size:clamp(11px,3.3vw,13px);gap:7px}
+ .hero-meta{font-size:12px;gap:6px 10px}
+ .phone-float{display:none}
+ .phone-frame{width:min(100%,270px)}
+}
+
+/* ── Metrics Strip ── */
+.metrics{max-width:1120px;margin:-28px auto 0;padding:0 max(4vw,16px);position:relative;z-index:5}
+.metrics-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+}
+.metric{
+ background:var(--card);border:1px solid var(--line);border-radius:18px;
+ padding:18px 20px;box-shadow:var(--shadow);text-align:center;
+}
+.metric strong{display:block;font-size:clamp(22px,2.5vw,28px);font-weight:900;color:var(--blue);letter-spacing:-.03em;line-height:1.2}
+.metric span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;word-break:keep-all}
+@media(max-width:780px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ── Sections ── */
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+section.band{padding:clamp(48px,6vw,80px) 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto clamp(30px,4vw,46px)}
+.eyebrow{
+ display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.04em;
+ color:var(--blue);background:var(--soft);padding:5px 12px;border-radius:999px;margin-bottom:12px;
+}
+.sec-head h2{
+ font-size:clamp(24px,3.4vw,34px);line-height:1.25;font-weight:900;
+ letter-spacing:-.025em;margin:0 0 12px;color:var(--navy);word-break:keep-all;
+}
+.sec-head p{margin:0;color:var(--muted);font-size:16px;word-break:keep-all}
+
+/* ── Feature Showcase Blocks ── */
+.showcase{display:flex;flex-direction:column;gap:clamp(26px,4vw,40px)}
+.feat-card{
+ background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+ padding:clamp(24px,3.6vw,40px);box-shadow:var(--shadow);
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+ gap:clamp(24px,4vw,44px);align-items:center;
+}
+.feat-card.rev .feat-media{order:-1}
+.feat-copy h3{
+ font-size:clamp(20px,2.5vw,26px);line-height:1.28;font-weight:800;
+ color:var(--navy);margin:0 0 12px;letter-spacing:-.02em;word-break:keep-all;
+}
+.feat-copy p{color:var(--muted);margin:0 0 18px;word-break:keep-all}
+.feat-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feat-list li{
+ position:relative;padding-left:24px;font-size:15px;color:var(--ink);word-break:keep-all;
+}
+.feat-list li::before{
+ content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-weight:900;
+}
+.feat-media{display:flex;justify-content:center;gap:16px;align-items:center}
+.shot{
+ background:#121a30;padding:8px;border-radius:26px;
+ box-shadow:0 18px 40px -20px rgba(15,27,76,.45);
+ width:min(100%,238px);flex:0 1 238px;
+ transition:transform .2s;
+}
+.shot:hover{transform:translateY(-4px)}
+.shot img{border-radius:19px;width:100%;cursor:zoom-in}
+.shot-cap{
+ display:block;text-align:center;font-size:12px;font-weight:600;
+ color:#cdd7f5;padding:7px 4px 2px;
+}
+@media(max-width:860px){
+ .feat-card{grid-template-columns:1fr}
+ .feat-card.rev .feat-media{order:0}
+ .shot{width:min(46%,220px);flex:0 1 220px}
+}
+@media(max-width:460px){
+ .feat-media{gap:10px}
+ .shot{padding:6px;border-radius:20px}
+ .shot img{border-radius:14px}
+}
+
+/* ── 7 Filters Grid ── */
+.filter-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;
+}
+.f-item{
+ background:var(--card);border:1px solid var(--line);border-radius:18px;
+ padding:20px;box-shadow:0 6px 20px -14px rgba(15,27,76,.18);
+}
+.f-tag{
+ display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;
+ border-radius:999px;background:var(--soft);color:var(--blue);margin-bottom:10px;
+}
+.f-item h3{margin:0 0 6px;font-size:16.5px;color:var(--navy);letter-spacing:-.01em}
+.f-item p{margin:0;font-size:14px;color:var(--muted);word-break:keep-all}
+
+/* ── Multi-device (Fold & Tablet) ── */
+.wide-grid{
+ display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:20px;align-items:stretch;
+}
+.wide-card{
+ background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+ padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+}
+.wide-card img{
+ border-radius:14px;border:1px solid var(--line);width:100%;cursor:zoom-in;
+}
+.wide-card strong{font-size:16px;color:var(--navy)}
+.wide-card small{color:var(--muted);font-size:13.5px}
+@media(max-width:860px){.wide-grid{grid-template-columns:1fr}}
+
+/* ── Trust / Engineering ── */
+.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trust-card{
+ background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;
+ box-shadow:0 8px 24px -16px rgba(15,27,76,.2);
+}
+.trust-ico{
+ width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--blue);
+ display:grid;place-items:center;font-size:20px;font-weight:800;margin-bottom:14px;
+}
+.trust-card h3{margin:0 0 8px;font-size:17.5px;color:var(--navy)}
+.trust-card p{margin:0;font-size:14.5px;color:var(--muted);word-break:keep-all}
+@media(max-width:820px){.trust-grid{grid-template-columns:1fr}}
+
+/* ── FAQ ── */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{
+ background:var(--card);border:1px solid var(--line);border-radius:16px;
+ padding:16px 20px;box-shadow:0 4px 14px -12px rgba(15,27,76,.2);
+}
+.faq summary{
+ font-weight:700;font-size:16px;color:var(--navy);cursor:pointer;
+ list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;font-weight:400;color:var(--blue);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:12px 0 2px;font-size:14.8px;color:var(--muted);word-break:keep-all}
+
+/* ── Bottom CTA & Footer ── */
+.cta-box{
+ background:radial-gradient(ellipse 50% 160% at 110% 5%,#ffca4a,#9b5138 33%,transparent 80%),linear-gradient(135deg,#0f1b4c,#1c2b72);color:#fff;
+ border-radius:26px;padding:clamp(28px,4vw,44px);text-align:center;
+ box-shadow:0 24px 50px -24px rgba(15,27,76,.55);
+}
+.cta-box h2{margin:0 0 10px;font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.02em}
+.cta-box p{margin:0 auto 22px;max-width:56ch;color:#d6e0ff;font-size:15.5px;word-break:keep-all}
+.cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+footer{
+ margin-top:48px;border-top:1px solid var(--line);
+ background:#fff;padding:32px max(4vw,16px) 44px;color:var(--muted);font-size:13.5px;
+}
+.foot-in{max-width:1120px;margin:0 auto;display:grid;gap:14px}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;font-weight:600}
+.disclaimer{
+ background:var(--bg);border:1px solid var(--line);border-radius:12px;
+ padding:14px 16px;font-size:13px;line-height:1.65;word-break:keep-all;
+}
+
+/* ── Lightbox ── */
+dialog#lightbox{
+ border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh;overflow:visible;
+}
+dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)}
+.lb-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb-wrap img{max-height:82vh;max-width:92vw;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.lb-cap{color:#eef2ff;font-size:14px;font-weight:600}
+.lb-close{
+ position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;
+ border:0;background:#fff;color:var(--navy);font-size:20px;font-weight:700;
+ cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);display:grid;place-items:center;
+}
+
+/* ── US edition: navy to crimson ── */
+body{font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.brand .wm b{color:var(--pb)}
+.hero{background:radial-gradient(ellipse 62% 120% at 96% 12%,#e12d39 0%,#a31f33 34%,transparent 74%),linear-gradient(125deg,#0b1238,#1b2f78 62%,#5b1a35)}
+.hero:before{background:repeating-radial-gradient(ellipse 48% 33% at center,transparent 0 11%,#ffd9d92b 11.15%,transparent 11.45% 17%)}
+.cta-box{background:radial-gradient(ellipse 60% 170% at 108% 0%,#e12d39,#8f1d33 42%,transparent 80%),linear-gradient(135deg,#0f1b4c,#1c2b72)}
+@media(max-width:900px){.hero{background:radial-gradient(ellipse 90% 46% at 96% 84%,#e12d39,#8a1f36 46%,transparent 97%),linear-gradient(150deg,#0b133c,#1c2b72)}}
+.app-badge img{border-radius:0;box-shadow:none}
+.soon{cursor:default}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+ <div class="nav-in">
+  <a class="brand" href="#"><img src="./img/logo.svg" alt=""><span class="wm">Powerball <b>LUC</b>K<i>it</i></span></a>
+  <div class="nav-links">
+   <a href="#features" class="hide-sm">Features</a>
+   <a href="#filters" class="hide-sm">Filters</a>
+   <a href="#devices" class="hide-sm">Tablets</a>
+   <a href="#faq" class="hide-sm">FAQ</a>
+   <a href="./privacy.html" class="pill">Privacy Policy</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="hero-in">
+  <div>
+   <div class="app-badge"><img src="./img/logo.svg" alt=""><span>Android app · <b>Coming soon</b></span></div>
+   <h1>Pick Powerball numbers <em>without the patterns you&rsquo;d rather skip</em></h1>
+   <p class="hero-lead">Set your filters and see how many of the 292,201,338 combinations they remove. Then pick your plays, preview them on a playslip and check your tickets against past draws.</p>
+   <div class="hero-cta">
+    <a class="btn btn-gold" href="#features">See what it does</a>
+    <a class="btn btn-glass" href="mailto:luckitsoft@gmail.com">Contact</a>
+   </div>
+   <div class="hero-meta"><span>✓ Your tickets stay on your phone</span><span>✓ No sign-up</span><span>✓ English and Korean</span></div>
+   <div class="store-badges">
+    <span class="store-btn soon">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D2FF" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/><path fill="#FFD500" d="M16.1 15.5l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/><path fill="#FF4B4B" d="M16.2 15.4L13 12.2 3.6 21.6c.3.4.9.4 1.6 0l11-6.2z"/><path fill="#00E676" d="M16.2 9L5.2 2.8c-.7-.4-1.3-.4-1.6 0L13 12.2 16.2 9z"/></svg>
+     <span class="sb-txt"><span class="sb-sub">Coming soon on</span><span class="sb-name">Google Play</span></span>
+    </span>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <div class="phone-frame"><img src="./img/phone-main.png" width="1080" height="1920" alt="Main screen with combinations filtered out and the latest winning numbers" data-cap="Main screen"></div>
+   <div class="phone-float"><img src="./img/phone-machine.png" width="1080" height="1920" alt="3D drawing machine" data-cap="3D drawing machine"></div>
+  </div>
+ </div>
+</header>
+
+<div class="metrics"><div class="metrics-grid">
+ <div class="metric"><strong>292,201,338</strong><span>combinations counted on your phone</span></div>
+ <div class="metric"><strong>7 filters</strong><span>4 pattern and 3 range filters</span></div>
+ <div class="metric"><strong>Ticket scan</strong><span>reads the numbers on paper tickets</span></div>
+ <div class="metric"><strong>Since 2015</strong><span>every draw under the 5/69 + 1/26 rules</span></div>
+</div></div>
+
+<main>
+ <section id="features" class="band"><div class="wrap">
+  <div class="sec-head"><h2>From picking numbers to checking tickets</h2><p>Select any picture to enlarge it.</p></div>
+  <div class="showcase">
+    <article class="feat-card">
+     <div class="feat-copy"><h3>Know exactly what your filters remove</h3><p>The app counts every combination instead of guessing. Change a filter and the number removed updates right away.</p>
+      <ul class="feat-list"><li>Include up to 5 white balls and 10 Powerballs</li><li>Exclude up to 50 white balls and 25 Powerballs</li><li>Every remaining combination has the same chance of being picked</li></ul></div>
+     <div class="feat-media"><div class="shot"><img src="./img/phone-filter.png" loading="lazy" width="1080" height="1920" alt="Filter settings" data-cap="Filter settings"><span class="shot-cap">Filters</span></div><div class="shot"><img src="./img/phone-main.png" loading="lazy" width="1080" height="1920" alt="Combinations filtered out" data-cap="Combinations filtered out"><span class="shot-cap">Live count</span></div></div>
+    </article>
+    <article class="feat-card rev">
+     <div class="feat-copy"><h3>Watch the draw, then fill in your playslip</h3><p>Your numbers come out of a 3D drawing machine, which you can skip at any time. Tap a play to see where to mark it on a playslip.</p>
+      <ul class="feat-list"><li>White balls first, then the red Powerball</li><li>Playslip layouts by state</li><li>Copy, share or save your plays</li></ul></div>
+     <div class="feat-media"><div class="shot"><img src="./img/phone-machine.png" loading="lazy" width="1080" height="1920" alt="3D drawing machine" data-cap="3D drawing machine"><span class="shot-cap">3D machine</span></div><div class="shot"><img src="./img/phone-playslip.png" loading="lazy" width="1080" height="1920" alt="Playslip preview" data-cap="Playslip preview"><span class="shot-cap">Playslip</span></div></div>
+    </article>
+    <article class="feat-card">
+     <div class="feat-copy"><h3>Scan a ticket and check it</h3><p>Point your camera at a paper ticket to read its numbers, or type them in. The app compares each play with the winning numbers.</p>
+      <ul class="feat-list"><li>Shows Power Play and Double Play results</li><li>Checks each play against past draws</li><li>Always confirm a win with an official retailer or your state lottery</li></ul></div>
+     <div class="feat-media"><div class="shot"><img src="./img/phone-tickets.png" loading="lazy" width="1080" height="1920" alt="Saved plays compared with past draws" data-cap="Saved plays compared with past draws"><span class="shot-cap">My Tickets</span></div></div>
+    </article>
+    <article class="feat-card rev">
+     <div class="feat-copy"><h3>Look back at past draws</h3><p>See how each draw measures up to your filters, and how often each ball has come up.</p>
+      <ul class="feat-list"><li>Pattern check for every draw</li><li>Last 50, last 100, all draws or your own range</li><li>Frequency, gap, odd count and sum charts</li></ul></div>
+     <div class="feat-media"><div class="shot"><img src="./img/phone-pattern.png" loading="lazy" width="1080" height="1920" alt="Draw pattern analysis" data-cap="Draw pattern analysis"><span class="shot-cap">Patterns</span></div><div class="shot"><img src="./img/phone-stats.png" loading="lazy" width="1080" height="1920" alt="White ball frequency chart" data-cap="White ball frequency chart"><span class="shot-cap">Stats</span></div></div>
+    </article>
+  </div>
+ </div></section>
+
+ <section id="filters" class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>The seven filters</h2><p>Turn each one on or off. They apply to the five white balls.</p></div>
+  <div class="filter-grid">
+    <div class="f-item"><span class="f-tag">Pattern</span><h3>Narrow spread</h3><p>Removes sets where the highest and lowest balls are 15 or less apart.</p></div>
+    <div class="f-item"><span class="f-tag">Pattern</span><h3>3+ consecutive numbers</h3><p>Removes runs such as 24-25-26. Two separate pairs still pass.</p></div>
+    <div class="f-item"><span class="f-tag">Pattern</span><h3>Past draw matches</h3><p>Removes sets that share 4 or more white balls with any single past draw.</p></div>
+    <div class="f-item"><span class="f-tag">Pattern</span><h3>Same last digit</h3><p>Limits how many balls end in the same digit, like 7, 27 and 57.</p></div>
+    <div class="f-item"><span class="f-tag">Range</span><h3>Odd number count</h3><p>Sets how many of the five balls can be odd.</p></div>
+    <div class="f-item"><span class="f-tag">Range</span><h3>Sum of the white balls</h3><p>Keeps the total within your range. The average is 175.</p></div>
+    <div class="f-item"><span class="f-tag">Range</span><h3>Evenly spaced numbers</h3><p>Limits sequences such as 10, 20, 30.</p></div>
+    <div class="f-item"><span class="f-tag">Your choice</span><h3>Include and exclude</h3><p>Pick the balls you always want or never want.</p></div>
+  </div>
+ </div></section>
+
+ <section id="devices" class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Made for tablets and foldables too</h2><p>On a wider screen, filters and results sit side by side.</p></div>
+  <div class="wide-grid">
+   <div class="wide-card"><img src="./img/tablet-main.png" loading="lazy" width="2560" height="1440" alt="Two-column main screen on a tablet" data-cap="Main screen on a tablet"><div><strong>Filters and picks together</strong><br><small>Change a filter and see the count without scrolling.</small></div></div>
+   <div class="wide-card"><img src="./img/tablet-tickets.png" loading="lazy" width="2560" height="1440" alt="Saved plays on a tablet" data-cap="My Tickets on a tablet"><div><strong>Plays and history together</strong><br><small>Select a play to see its past matches beside it.</small></div></div>
+  </div>
+ </div></section>
+
+ <section id="faq" class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Questions</h2></div>
+  <div class="faq">
+    <details open><summary>Do the filters improve my odds of winning?</summary><p>No. Every Powerball combination has the same 1 in 292,201,338 chance of winning the jackpot. The filters only help you avoid patterns you would rather not play.</p></details>
+    <details><summary>Can I buy tickets in the app?</summary><p>No. The app does not sell tickets, take bets or handle payments. Buy tickets from an official retailer or your state lottery.</p></details>
+    <details><summary>Are my tickets or photos uploaded?</summary><p>No. The numbers on your ticket are read on your phone, and the camera image is not saved or sent anywhere. Google’s text recognition software does send Google technical usage data, which the <a href="./privacy.html">privacy policy</a> explains.</p></details>
+    <details><summary>Where do the winning numbers come from?</summary><p>From the public lottery data published by New York State (data.ny.gov). Check your official ticket with a retailer or your state lottery before you act on a result.</p></details>
+    <details><summary>Is this the official Powerball app?</summary><p>Powerball LUCKit is an unofficial app made by an independent developer. It is not affiliated with, sponsored by or endorsed by the Multi-State Lottery Association (MUSL) or any state lottery. Powerball® is a trademark of the Multi-State Lottery Association.</p></details>
+  </div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="cta-box">
+  <h2>Questions or ideas?</h2><p>Send us an email and tell us what would make the app better.</p>
+  <div class="cta-actions"><a class="btn btn-gold" href="mailto:luckitsoft@gmail.com">Email us</a><a class="btn btn-glass" href="./privacy.html">Privacy Policy</a></div>
+ </div></div></section>
+</main>
+
+<footer><div class="foot-in">
+ <div class="foot-top"><strong style="color:var(--navy)">Powerball LUCKit</strong><div class="foot-links"><a href="../">All LUCKit apps</a><a href="./privacy.html">Privacy Policy</a><a href="mailto:luckitsoft@gmail.com">luckitsoft@gmail.com</a></div></div>
+ <div class="disclaimer">Powerball LUCKit is an unofficial app made by an independent developer. It is not affiliated with, sponsored by or endorsed by the Multi-State Lottery Association (MUSL) or any state lottery. Powerball® is a trademark of the Multi-State Lottery Association. The app does not guarantee winnings. You must be of legal age to play the lottery where you live: 18 in most states, and 19 or 21 in some. If gambling is a problem for you or someone you know, call or text 1-800-GAMBLER.</div>
+</div></footer>
+
+<dialog id="lightbox" aria-label="Enlarged image">
+ <div class="lb-wrap">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+ </div>
+</dialog>
+
+<script>
+(() => {
+ const lb = document.getElementById('lightbox');
+ const lbImg = document.getElementById('lbImg');
+ const lbCap = document.getElementById('lbCap');
+ document.querySelectorAll('img[data-cap]').forEach(img => {
+  img.addEventListener('click', () => {
+   lbImg.src = img.src;
+   lbImg.alt = img.alt;
+   lbCap.textContent = img.dataset.cap || img.alt;
+   lb.showModal();
+  });
+ });
+ document.getElementById('lbClose').addEventListener('click', () => lb.close());
+ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+})();
+</script>
+</body>
+</html>

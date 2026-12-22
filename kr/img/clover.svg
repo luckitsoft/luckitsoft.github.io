@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <title>LUCKit · 하트 네 잎</title>
+  <defs>
+    <linearGradient id="stem" x1="0" y1="1" x2=".4" y2=".22">
+      <stop stop-color="#19b169"/><stop offset="1" stop-color="#00794f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".48" y1="1" x2=".15" y2=".08">
+      <stop stop-color="#ffda43"/><stop offset="1" stop-color="#ff9b00"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="1" y1=".72" x2=".05" y2=".25">
+      <stop stop-color="#4bcaff"/><stop offset="1" stop-color="#2858ed"/>
+    </linearGradient>
+    <linearGradient id="coral" x1=".74" y1="1" x2=".36" y2="0">
+      <stop stop-color="#ff435d"/><stop offset="1" stop-color="#ff8c6f"/>
+    </linearGradient>
+    <linearGradient id="grass" x1=".1" y1="1" x2=".9" y2=".04">
+      <stop stop-color="#55dc72"/><stop offset="1" stop-color="#009d6b"/>
+    </linearGradient>
+    <path id="heart" d="M1.45 8C1.45 16 -1.6 25.7 2.9 34C9.9 47.2 31.9 42.6 27 27C42.6 31.9 47.2 9.9 34 2.9C25.7 -1.6 16 1.45 8 1.45Q1.45 1.45 1.45 8Z"/>
+    <path id="fold" d="M27 27C42.6 31.9 47.2 9.9 34 2.9C25.7 -1.6 16 1.45 8 1.45Q3.65 1.45 2.07 4C9 6 21.5 14 27 27Z"/>
+  </defs>
+  <g transform="translate(55 45) rotate(12)">
+    <path fill="url(#stem)" d="M-2.5 10C-2.5 36 -6 48 -19 53C-25 55.5 -21.5 65 -15 62C1.3 54.7 4.2 35 3 10Q0 3 -2.5 10Z"/>
+    <g transform="rotate(180)">
+      <use href="#heart" fill="url(#gold)"/>
+      <use href="#fold" fill="#ff8100" opacity=".32"/>
+    </g>
+    <g transform="rotate(-90)">
+      <use href="#heart" fill="url(#sky)"/>
+      <use href="#fold" fill="#0764d9" opacity=".29"/>
+    </g>
+    <g>
+      <use href="#heart" fill="url(#coral)"/>
+      <use href="#fold" fill="#fff2b3" opacity=".25"/>
+    </g>
+    <g transform="rotate(90)">
+      <use href="#heart" fill="url(#grass)"/>
+      <use href="#fold" fill="#008655" opacity=".32"/>
+    </g>
+  </g>
+</svg>
