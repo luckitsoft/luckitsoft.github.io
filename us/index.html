@@ -240,6 +240,15 @@ section.band{padding:clamp(48px,6vw,80px) 0}
  .shot img{border-radius:14px}
 }
 
+.slip-card{grid-template-columns:1fr;gap:clamp(20px,3vw,32px)}
+.slip-card .feat-copy{max-width:760px;margin:0 auto;text-align:center}
+.slip-card .feat-list{justify-content:center;text-align:left}
+.slip-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);align-items:start}
+.slip-row figure{margin:0}
+.slip-row img{display:block;width:100%;height:auto;border-radius:12px;cursor:zoom-in;box-shadow:0 14px 34px -16px rgba(15,27,76,.4)}
+.slip-row figcaption{text-align:center;font-size:13.5px;font-weight:700;color:var(--navy);margin-top:12px}
+@media(max-width:860px){.slip-row{grid-template-columns:minmax(0,460px);justify-content:center}}
+
 /* ── 7 Filters Grid ── */
 .filter-grid{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;
@@ -404,12 +413,21 @@ body{font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
     <article class="feat-card rev">
      <div class="feat-copy"><h3>Watch the draw, then fill in your playslip</h3><p>Your numbers come out of a 3D drawing machine, which you can skip at any time. Tap a play to see where to mark it on a playslip.</p>
       <ul class="feat-list"><li>White balls first, then the red Powerball</li><li>Playslip layouts by state</li><li>Copy, share or save your plays</li></ul></div>
-     <div class="feat-media"><div class="shot"><img src="./img/phone-machine.png" loading="lazy" width="1080" height="1920" alt="3D drawing machine" data-cap="3D drawing machine"><span class="shot-cap">3D machine</span></div><div class="shot"><img src="./img/phone-playslip.png" loading="lazy" width="1080" height="1920" alt="Playslip preview" data-cap="Playslip preview"><span class="shot-cap">Playslip</span></div></div>
+     <div class="feat-media"><div class="shot"><img src="./img/phone-machine.png" loading="lazy" width="1080" height="1920" alt="3D drawing machine" data-cap="3D drawing machine"><span class="shot-cap">3D machine</span></div><div class="shot"><img src="./img/phone-playslip.png" loading="lazy" width="1080" height="1920" alt="Playslip preview for New York" data-cap="Playslip preview for New York"><span class="shot-cap">Playslip</span></div></div>
+    </article>
+    <article class="feat-card slip-card" id="playslips">
+     <div class="feat-copy"><h3>Playslips by state</h3><p>Playslips look different from state to state. Choose yours, and the preview changes its number grid, colors and play options.</p>
+      <ul class="feat-list"><li>New York, Pennsylvania and North Carolina follow the number grid on each state&rsquo;s own slip</li><li>All 48 U.S. jurisdictions that sell Powerball are listed. Most use a standard grid.</li><li>For preview only. Mark your numbers on an official playslip from a retailer.</li></ul></div>
+     <div class="slip-row">
+      <figure><img src="./img/slip-ny.png" loading="lazy" width="1095" height="1097" alt="New York playslip preview with 12 numbers across" data-cap="New York playslip preview"><figcaption>New York</figcaption></figure>
+      <figure><img src="./img/slip-pa.png" loading="lazy" width="1095" height="923" alt="Pennsylvania playslip preview with 16 numbers across" data-cap="Pennsylvania playslip preview"><figcaption>Pennsylvania</figcaption></figure>
+      <figure><img src="./img/slip-nc.png" loading="lazy" width="1095" height="923" alt="North Carolina playslip preview with 17 numbers across" data-cap="North Carolina playslip preview"><figcaption>North Carolina</figcaption></figure>
+     </div>
     </article>
     <article class="feat-card">
      <div class="feat-copy"><h3>Scan a ticket and check it</h3><p>Point your camera at a paper ticket to read its numbers, or type them in. The app compares each play with the winning numbers.</p>
       <ul class="feat-list"><li>Shows Power Play and Double Play results</li><li>Checks each play against past draws</li><li>Always confirm a win with an official retailer or your state lottery</li></ul></div>
-     <div class="feat-media"><div class="shot"><img src="./img/phone-tickets.png" loading="lazy" width="1080" height="1920" alt="Saved plays compared with past draws" data-cap="Saved plays compared with past draws"><span class="shot-cap">My Tickets</span></div></div>
+     <div class="feat-media"><div class="shot"><img src="./img/phone-tickets.png" loading="lazy" width="1080" height="1920" alt="Saved plays checked against the winning numbers" data-cap="Saved plays checked against the winning numbers"><span class="shot-cap">My Tickets</span></div></div>
     </article>
     <article class="feat-card rev">
      <div class="feat-copy"><h3>Look back at past draws</h3><p>See how each draw measures up to your filters, and how often each ball has come up.</p>
