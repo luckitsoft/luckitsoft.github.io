@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Powerball 3D Mark</title>
+  <defs>
+    <clipPath id="cp_hpb"><circle cx="50" cy="50" r="46"/></clipPath>
+    <radialGradient id="rd_hpb" cx="36%" cy="28%" r="72%"><stop offset="0%" stop-color="#f22b38"/><stop offset="52%" stop-color="#ce121e"/><stop offset="100%" stop-color="#8a0912"/></radialGradient>
+    <radialGradient id="sh_hpb" cx="32%" cy="24%" r="76%"><stop offset="0%" stop-color="#fff" stop-opacity=".22"/><stop offset="44%" stop-color="#fff" stop-opacity="0"/><stop offset="76%" stop-color="#090d22" stop-opacity=".26"/><stop offset="100%" stop-color="#050716" stop-opacity=".54"/></radialGradient>
+    <linearGradient id="sp_hpb" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity=".82"/><stop offset="58%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g clip-path="url(#cp_hpb)">
+    <circle cx="50" cy="50" r="46" fill="url(#rd_hpb)"/>
+    <path d="M50 13.2A36.8 36.8 0 0 0 50 86.8Z" fill="#fff"/>
+    <path d="M20.1 33.44L33.64 33.44Q37.3 33.44 40.02 34.88Q42.75 36.32 44.21 38.9Q45.67 41.47 45.67 44.83Q45.67 48.24 44.19 50.81Q42.7 53.39 39.93 54.78Q37.17 56.18 33.41 56.18L27.88 56.18L27.88 66.56L20.1 66.56L20.1 33.44ZM32 50Q34.69 50 36.16 48.6Q37.62 47.21 37.62 44.83Q37.62 42.45 36.16 41.1Q34.69 39.75 32 39.75L27.88 39.75L27.88 50L32 50Z" fill="#0f172a" fill-rule="evenodd"/>
+    <path d="M54.28 33.44L67.96 33.44Q71.6 33.44 74.12 34.48Q76.65 35.52 77.93 37.42Q79.21 39.32 79.21 41.86Q79.21 43.71 78.44 45.2Q77.66 46.68 76.26 47.66Q74.87 48.63 73.04 48.99L73.04 49.31Q75.05 49.41 76.75 50.41Q78.46 51.42 79.48 53.2Q80.49 54.99 80.49 57.32Q80.49 60.02 79.13 62.11Q77.77 64.2 75.19 65.38Q72.6 66.56 69.01 66.56L54.28 66.56L54.28 33.44ZM67.18 60.25Q69.79 60.25 71.07 59.26Q72.35 58.28 72.35 56.45Q72.35 54.48 71 53.34Q69.65 52.2 67.32 52.2L62.06 52.2L62.06 60.25L67.18 60.25ZM66.68 47.12Q68.71 47.12 69.98 46.1Q71.25 45.08 71.25 43.32Q71.25 41.63 70.05 40.64Q68.85 39.66 66.77 39.66L62.06 39.66L62.06 47.12L66.68 47.12Z" fill="#fff" fill-rule="evenodd"/>
+    <circle cx="50" cy="50" r="46" fill="url(#sh_hpb)"/>
+    <ellipse cx="38.96" cy="29.76" rx="23" ry="11.96" transform="rotate(-26 38.96 29.76)" fill="url(#sp_hpb)"/>
+    <path d="M58.28 89.56A40.48 40.48 0 0 0 89.56 57.36" fill="none" stroke="#ffd8d8" stroke-width="2.76" stroke-linecap="round" opacity=".28"/>
+  </g>
+</svg>

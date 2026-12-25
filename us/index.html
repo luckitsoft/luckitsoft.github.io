@@ -347,18 +347,20 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
 /* ── US edition: navy to crimson ── */
 body{font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .brand .wm b{color:var(--pb)}
-.hero{background:radial-gradient(ellipse 62% 120% at 96% 12%,#e12d39 0%,#a31f33 34%,transparent 74%),linear-gradient(125deg,#0b1238,#1b2f78 62%,#5b1a35)}
+.brand img{width:38px;height:38px;margin-block:-4px}
+.hero{background:radial-gradient(ellipse 30% 78% at 101% 100%,#f5be2b 0%,#c98a1299 42%,transparent 78%),radial-gradient(ellipse 62% 120% at 88% 8%,#d3202d 0%,#97192b 36%,transparent 74%),linear-gradient(125deg,#0b1238,#1b2f78 62%,#5b1a35)}
 .hero:before{background:repeating-radial-gradient(ellipse 48% 33% at center,transparent 0 11%,#ffd9d92b 11.15%,transparent 11.45% 17%)}
 .cta-box{background:radial-gradient(ellipse 60% 170% at 108% 0%,#e12d39,#8f1d33 42%,transparent 80%),linear-gradient(135deg,#0f1b4c,#1c2b72)}
-@media(max-width:900px){.hero{background:radial-gradient(ellipse 90% 46% at 96% 84%,#e12d39,#8a1f36 46%,transparent 97%),linear-gradient(150deg,#0b133c,#1c2b72)}}
-.app-badge img{border-radius:0;box-shadow:none}
+@media(max-width:900px){.hero{background:radial-gradient(ellipse 70% 24% at 104% 100%,#f5be2b,#c98a1299 42%,transparent 80%),radial-gradient(ellipse 90% 46% at 80% 78%,#d3202d,#8a1f36 46%,transparent 97%),linear-gradient(150deg,#0b133c,#1c2b72)}}
+.app-badge img{width:32px;height:32px;border-radius:8px;box-shadow:none}
 .soon{cursor:default}
 .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.game-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,28px);box-shadow:var(--shadow)}
-.game-card h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
-.game-card .dot{width:20px;height:20px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 30%,#ff8f8f,#d62828 58%,#9c1717)}
-.game-card.mm .dot{background:radial-gradient(circle at 34% 30%,#ffe9a3,#f6b500 58%,#b98200)}
-.game-card dl{margin:0}
+.game-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.game-card h3{display:flex;align-items:center;gap:12px;margin:0;padding:16px clamp(18px,3vw,28px);font-size:21px;font-weight:800;color:#fff;letter-spacing:-.02em;background:linear-gradient(105deg,#0f1b4c,#4a1a40 46%,#c81e2b)}
+.game-card.mm h3{background:linear-gradient(105deg,#061338,#0e224f 50%,#8a5c0a 82%,#d99a0c)}
+.game-card h3 img{width:40px;height:40px;flex:none}
+.game-card dl{margin:0;padding:6px clamp(18px,3vw,28px) 14px}
+.game-card dl div:first-child{border-top:0}
 .game-card dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .game-card dt{color:var(--muted)}
 .game-card dd{margin:0;font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
@@ -385,7 +387,7 @@ body{font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
 <header class="hero">
  <div class="hero-in">
   <div>
-   <div class="app-badge"><img src="./img/logo.svg" alt=""><span>iPhone, iPad &amp; Android · <b>Coming soon</b></span></div>
+   <div class="app-badge"><img src="./img/icon.png" width="192" height="192" alt=""><span>iPhone, iPad &amp; Android · <b>Coming soon</b></span></div>
    <h1>Pick Powerball and Mega&nbsp;Millions numbers <em>without the patterns you&rsquo;d rather skip</em></h1>
    <p class="hero-lead">Choose a game, set your filters and see how many combinations they remove. Then pick your plays, preview them on a playslip and check your tickets against past draws.</p>
    <div class="hero-cta">
@@ -420,12 +422,12 @@ body{font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
 
 <main>
  <section id="games" class="band" style="padding-bottom:0"><div class="wrap">
-  <div class="sec-head"><h2>Two games, one app</h2><p>Tap a game at the top of the screen to switch. The app keeps separate filters and picks for each one.</p></div>
+  <div class="sec-head"><h2>Two games, one app</h2><p>Tap a game at the top of the screen to switch. Each one has its own colors and keeps its own filters and picks.</p></div>
   <div class="game-grid">
-   <article class="game-card pb"><h3><span class="dot"></span>Powerball</h3>
-    <dl><div><dt>Numbers</dt><dd>5 of 69 + 1 of 26</dd></div><div><dt>Combinations</dt><dd>292,201,338</dd></div><div><dt>Draw days</dt><dd>Mon, Wed, Sat</dd></div><div><dt>Past draws</dt><dd>Since Oct 2015</dd></div></dl></article>
-   <article class="game-card mm"><h3><span class="dot"></span>Mega Millions</h3>
-    <dl><div><dt>Numbers</dt><dd>5 of 70 + 1 of 24</dd></div><div><dt>Combinations</dt><dd>290,472,336</dd></div><div><dt>Draw days</dt><dd>Tue, Fri</dd></div><div><dt>Past draws</dt><dd>Since Oct 2017</dd></div></dl></article>
+   <article class="game-card pb"><h3><img src="./img/logo-pb.svg" width="100" height="100" alt="">Powerball</h3>
+    <dl><div><dt>Numbers</dt><dd>5 of 69 + 1 of 26</dd></div><div><dt>Combinations</dt><dd>292,201,338</dd></div><div><dt>Draw days</dt><dd>Mon, Wed, Sat</dd></div><div><dt>Multiplier</dt><dd>Power Play (optional)</dd></div><div><dt>Past draws</dt><dd>Since Oct 2015</dd></div></dl></article>
+   <article class="game-card mm"><h3><img src="./img/logo-mm.svg" width="100" height="100" alt="">Mega Millions</h3>
+    <dl><div><dt>Numbers</dt><dd>5 of 70 + 1 of 24</dd></div><div><dt>Combinations</dt><dd>290,472,336</dd></div><div><dt>Draw days</dt><dd>Tue, Fri</dd></div><div><dt>Multiplier</dt><dd>2x to 10x (included)</dd></div><div><dt>Past draws</dt><dd>Since Oct 2017</dd></div></dl></article>
   </div>
  </div></section>
 
@@ -438,7 +440,7 @@ body{font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
      <div class="feat-media"><div class="shot"><img src="./img/phone-filter.png" loading="lazy" width="1080" height="1920" alt="Powerball filter settings" data-cap="Powerball filter settings"><span class="shot-cap">Powerball</span></div><div class="shot"><img src="./img/phone-filter-mm.png" loading="lazy" width="1080" height="1920" alt="Mega Millions filter settings" data-cap="Mega Millions filter settings"><span class="shot-cap">Mega Millions</span></div></div>
     </article>
     <article class="feat-card rev">
-     <div class="feat-copy"><h3>Watch your numbers come out</h3><p>Each game has its own 3D drawing machine, which you can skip at any time. Then tap a play to see where to mark it on a playslip.</p>
+     <div class="feat-copy"><h3>Watch your numbers come out</h3><p>Each game has its own 3D drawing machine, and the view moves in close as the balls roll out. Skip it at any time, then tap a play to see where to mark it on a playslip.</p>
       <ul class="feat-list"><li>White balls first, then the red Powerball or gold Mega Ball</li><li>Playslip layouts by state</li><li>Copy, share or save your plays</li></ul></div>
      <div class="feat-media"><div class="shot"><img src="./img/phone-machine.png" loading="lazy" width="1080" height="1920" alt="Powerball 3D drawing machine" data-cap="Powerball 3D drawing machine"><span class="shot-cap">Powerball</span></div><div class="shot"><img src="./img/phone-machine-mm.png" loading="lazy" width="1080" height="1920" alt="Mega Millions 3D drawing machine" data-cap="Mega Millions 3D drawing machine"><span class="shot-cap">Mega Millions</span></div></div>
     </article>
@@ -460,12 +462,12 @@ body{font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
     </article>
     <article class="feat-card">
      <div class="feat-copy"><h3>Scan a ticket and check it</h3><p>Point your camera at a paper ticket to read its numbers, or type them in. The app compares each play with the winning numbers.</p>
-      <ul class="feat-list"><li>Shows Power Play and Double Play results for Powerball</li><li>Checks each play against past draws</li><li>Always confirm a win with an official retailer or your state lottery</li></ul></div>
+      <ul class="feat-list"><li>Shows Power Play and Double Play results for Powerball, and the multiplier of each Mega Millions play</li><li>If the scan misreads something, correct the date, numbers or options before you save</li><li>Uses the older Mega Millions rules for draws before April 2025</li><li>Checks each play against past draws</li><li>Always confirm a win with an official retailer or your state lottery</li></ul></div>
      <div class="feat-media"><div class="shot"><img src="./img/phone-tickets.png" loading="lazy" width="1080" height="1920" alt="Powerball plays checked against the winning numbers" data-cap="Powerball plays checked against the winning numbers"><span class="shot-cap">Powerball</span></div><div class="shot"><img src="./img/phone-tickets-mm.png" loading="lazy" width="1080" height="1920" alt="Mega Millions plays checked against the winning numbers" data-cap="Mega Millions plays checked against the winning numbers"><span class="shot-cap">Mega Millions</span></div></div>
     </article>
     <article class="feat-card rev">
      <div class="feat-copy"><h3>Look back at past draws</h3><p>See how each draw measures up to your filters, and how often each ball has come up.</p>
-      <ul class="feat-list"><li>Pattern check for every draw</li><li>Last 50, last 100, all draws or your own range</li><li>Frequency, gap, odd count and sum charts</li></ul></div>
+      <ul class="feat-list"><li>Pattern check for every draw</li><li>Last 50, last 100, all draws or your own range</li><li>For Mega Millions, &ldquo;Apr 2025+&rdquo; shows only draws under the current rules</li><li>Frequency, gap, odd count and sum charts</li></ul></div>
      <div class="feat-media"><div class="shot"><img src="./img/phone-pattern.png" loading="lazy" width="1080" height="1920" alt="Powerball draw pattern analysis" data-cap="Powerball draw pattern analysis"><span class="shot-cap">Patterns</span></div><div class="shot"><img src="./img/phone-stats.png" loading="lazy" width="1080" height="1920" alt="Mega Millions white ball frequency chart" data-cap="Mega Millions white ball frequency chart"><span class="shot-cap">Stats</span></div></div>
     </article>
   </div>

@@ -1,29 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
-  <title>Powerball LUCKit Mark</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <title>US Lotto LUCKit Dual 3D Mark (Powerball &amp; Mega Millions)</title>
   <defs>
-    <radialGradient id="pbRed" cx=".34" cy=".28" r=".72">
-      <stop offset="0" stop-color="#ff6b6b"/>
-      <stop offset=".45" stop-color="#e12d39"/>
-      <stop offset="1" stop-color="#9e1120"/>
-    </radialGradient>
-    <radialGradient id="pbWhite" cx=".34" cy=".28" r=".72">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".7" stop-color="#eef3fb"/>
-      <stop offset="1" stop-color="#c9d5ea"/>
-    </radialGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#ffd966"/>
-      <stop offset="1" stop-color="#ff9b26"/>
-    </linearGradient>
+    <radialGradient id="opW" cx="32%" cy="26%" r="74%"><stop offset="0%" stop-color="#fff"/><stop offset="62%" stop-color="#e8eef8"/><stop offset="100%" stop-color="#a8b8d4"/></radialGradient>
+    <linearGradient id="opRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="50%" stop-color="#ffd966"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+    <clipPath id="cp_opb"><circle cx="39" cy="71" r="25.5"/></clipPath>
+    <radialGradient id="rd_opb" cx="36%" cy="28%" r="72%"><stop offset="0%" stop-color="#f22b38"/><stop offset="52%" stop-color="#ce121e"/><stop offset="100%" stop-color="#8a0912"/></radialGradient>
+    <radialGradient id="sh_opb" cx="32%" cy="24%" r="76%"><stop offset="0%" stop-color="#fff" stop-opacity=".22"/><stop offset="44%" stop-color="#fff" stop-opacity="0"/><stop offset="76%" stop-color="#090d22" stop-opacity=".26"/><stop offset="100%" stop-color="#050716" stop-opacity=".54"/></radialGradient>
+    <linearGradient id="sp_opb" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity=".82"/><stop offset="58%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="cp_omm"><circle cx="81" cy="71" r="25.5"/></clipPath>
+    <radialGradient id="wh_omm" cx="34%" cy="26%" r="74%"><stop offset="0%" stop-color="#fff"/><stop offset="68%" stop-color="#f1f5fb"/><stop offset="100%" stop-color="#c8d4e8"/></radialGradient>
+    <radialGradient id="gd_omm" cx="36%" cy="28%" r="72%"><stop offset="0%" stop-color="#ffe14a"/><stop offset="52%" stop-color="#fcc107"/><stop offset="100%" stop-color="#d89200"/></radialGradient>
+    <radialGradient id="sh_omm" cx="32%" cy="24%" r="76%"><stop offset="0%" stop-color="#fff" stop-opacity=".24"/><stop offset="46%" stop-color="#fff" stop-opacity="0"/><stop offset="78%" stop-color="#0d1738" stop-opacity=".20"/><stop offset="100%" stop-color="#070e26" stop-opacity=".44"/></radialGradient>
+    <linearGradient id="sp_omm" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity=".86"/><stop offset="56%" stop-color="#fff" stop-opacity=".22"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
   </defs>
-  <circle cx="54" cy="54" r="46" fill="none" stroke="url(#ring)" stroke-width="3.5" stroke-dasharray="6 5" opacity=".75"/>
-  <!-- Three crisp white balls behind -->
-  <circle cx="34" cy="40" r="19" fill="url(#pbWhite)" stroke="#c3d0e6" stroke-width="1.5"/>
-  <circle cx="72" cy="38" r="17" fill="url(#pbWhite)" stroke="#c3d0e6" stroke-width="1.5"/>
-  <circle cx="38" cy="72" r="16" fill="url(#pbWhite)" stroke="#c3d0e6" stroke-width="1.5"/>
-  <!-- Signature Crimson Powerball in front -->
-  <circle cx="62" cy="60" r="27" fill="url(#pbRed)"/>
-  <ellipse cx="52" cy="47" rx="9" ry="5.5" transform="rotate(-30 52 47)" fill="#fff" opacity=".35"/>
-  <circle cx="63" cy="61" r="14.5" fill="#fff"/>
-  <text x="63" y="66.5" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="16" fill="#b91c1c">PB</text>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="url(#opRing)" stroke-width="3.2" stroke-dasharray="6.5 5" opacity=".82"/>
+  <circle cx="42" cy="39" r="16.5" fill="url(#opW)"/>
+  <ellipse cx="36" cy="31" rx="6" ry="3.2" transform="rotate(-26 36 31)" fill="#fff" opacity=".72"/>
+  <circle cx="78" cy="39" r="16.5" fill="url(#opW)"/>
+  <ellipse cx="72" cy="31" rx="6" ry="3.2" transform="rotate(-26 72 31)" fill="#fff" opacity=".72"/>
+  <g clip-path="url(#cp_opb)">
+    <circle cx="39" cy="71" r="25.5" fill="url(#rd_opb)"/>
+    <path d="M39 50.6A20.4 20.4 0 0 0 39 91.4Z" fill="#fff"/>
+    <path d="M22.43 61.82L29.93 61.82Q31.96 61.82 33.47 62.62Q34.98 63.42 35.79 64.84Q36.6 66.27 36.6 68.13Q36.6 70.02 35.78 71.45Q34.95 72.88 33.42 73.65Q31.89 74.42 29.81 74.42L26.74 74.42L26.74 80.18L22.43 80.18L22.43 61.82ZM29.02 71Q30.52 71 31.33 70.23Q32.14 69.45 32.14 68.13Q32.14 66.82 31.33 66.07Q30.52 65.32 29.02 65.32L26.74 65.32L26.74 71L29.02 71Z" fill="#0f172a" fill-rule="evenodd"/>
+    <path d="M41.37 61.82L48.96 61.82Q50.97 61.82 52.37 62.4Q53.77 62.97 54.48 64.03Q55.19 65.08 55.19 66.49Q55.19 67.51 54.76 68.34Q54.33 69.16 53.56 69.7Q52.79 70.24 51.77 70.44L51.77 70.62Q52.89 70.67 53.83 71.23Q54.78 71.79 55.34 72.78Q55.9 73.76 55.9 75.06Q55.9 76.55 55.15 77.71Q54.4 78.87 52.96 79.53Q51.53 80.18 49.54 80.18L41.37 80.18L41.37 61.82ZM48.52 76.68Q49.97 76.68 50.68 76.14Q51.39 75.59 51.39 74.58Q51.39 73.49 50.64 72.85Q49.89 72.22 48.6 72.22L45.68 72.22L45.68 76.68L48.52 76.68ZM48.25 69.4Q49.37 69.4 50.08 68.84Q50.78 68.27 50.78 67.3Q50.78 66.36 50.12 65.81Q49.45 65.27 48.3 65.27L45.68 65.27L45.68 69.4L48.25 69.4Z" fill="#fff" fill-rule="evenodd"/>
+    <circle cx="39" cy="71" r="25.5" fill="url(#sh_opb)"/>
+    <ellipse cx="32.88" cy="59.78" rx="12.75" ry="6.63" transform="rotate(-26 32.88 59.78)" fill="url(#sp_opb)"/>
+    <path d="M43.59 92.93A22.44 22.44 0 0 0 60.93 75.08" fill="none" stroke="#ffd8d8" stroke-width="1.53" stroke-linecap="round" opacity=".28"/>
+  </g>
+  <g clip-path="url(#cp_omm)">
+    <circle cx="81" cy="71" r="25.5" fill="url(#wh_omm)"/>
+    <circle cx="81" cy="71" r="19.64" fill="url(#gd_omm)"/>
+    <path d="M67.39 50.82L68.06 50.92L68.77 51.07L69.53 51.28L70.34 51.56L71.63 50.88L72.95 50.27L74.29 49.72L75.66 49.24L74.87 50.01L74.1 50.85L73.36 51.76L72.65 52.74L73.49 53.3L74.37 53.93L75.27 54.6L76.2 55.33L74.79 55.35L73.41 55.42L72.04 55.55L70.71 55.74L70.03 56.91L69.4 58.12L68.81 59.38L68.27 60.68L67.94 59.55L67.65 58.46L67.4 57.41L67.2 56.41L66.03 56.71L64.91 57.05L63.84 57.45L62.82 57.9L63.78 56.81L64.79 55.77L65.86 54.77L66.97 53.83L67.01 52.98L67.1 52.2L67.23 51.48Z" fill="#154be8"/>
+    <path d="M94.61 50.82L94.77 51.48L94.9 52.2L94.99 52.98L95.03 53.83L96.14 54.77L97.21 55.77L98.22 56.81L99.18 57.9L98.16 57.45L97.09 57.05L95.97 56.71L94.8 56.41L94.6 57.41L94.35 58.46L94.06 59.55L93.73 60.68L93.19 59.38L92.6 58.12L91.97 56.91L91.29 55.74L89.96 55.55L88.59 55.42L87.21 55.35L85.8 55.33L86.73 54.6L87.63 53.93L88.51 53.3L89.35 52.74L88.64 51.76L87.9 50.85L87.13 50.01L86.34 49.24L87.71 49.72L89.05 50.27L90.37 50.88L91.66 51.56L92.47 51.28L93.23 51.07L93.94 50.92Z" fill="#1040d4"/>
+    <path d="M99.91 86.32L99.25 86.42L98.52 86.49L97.73 86.5L96.88 86.48L95.85 87.5L94.76 88.47L93.63 89.39L92.47 90.25L93 89.28L93.49 88.25L93.93 87.16L94.33 86.02L93.35 85.73L92.33 85.39L91.27 85.01L90.17 84.59L91.51 84.16L92.82 83.68L94.08 83.15L95.31 82.58L95.61 81.27L95.86 79.92L96.05 78.55L96.2 77.15L96.84 78.13L97.43 79.09L97.97 80.02L98.47 80.91L99.5 80.29L100.47 79.63L101.38 78.94L102.22 78.22L101.62 79.53L100.95 80.83L100.23 82.09L99.44 83.32L99.64 84.14L99.79 84.92L99.88 85.64Z" fill="#0a31b4"/>
+    <path d="M81 95.34L80.5 94.89L79.99 94.36L79.48 93.76L78.97 93.08L77.52 92.92L76.08 92.69L74.66 92.39L73.26 92.03L74.35 91.83L75.46 91.56L76.58 91.22L77.71 90.81L77.33 89.87L76.95 88.86L76.58 87.8L76.21 86.68L77.39 87.45L78.58 88.16L79.79 88.82L81 89.41L82.21 88.82L83.42 88.16L84.61 87.45L85.79 86.68L85.42 87.8L85.05 88.86L84.67 89.87L84.29 90.81L85.42 91.22L86.54 91.56L87.65 91.83L88.74 92.03L87.34 92.39L85.92 92.69L84.48 92.92L83.03 93.08L82.52 93.76L82.01 94.36L81.5 94.89Z" fill="#0a33bc"/>
+    <path d="M62.09 86.32L62.12 85.64L62.21 84.92L62.36 84.14L62.56 83.32L61.77 82.09L61.05 80.83L60.38 79.53L59.78 78.22L60.62 78.94L61.53 79.63L62.5 80.29L63.53 80.91L64.03 80.02L64.57 79.09L65.16 78.13L65.8 77.15L65.95 78.55L66.14 79.92L66.39 81.27L66.69 82.58L67.92 83.15L69.18 83.68L70.49 84.16L71.83 84.59L70.73 85.01L69.67 85.39L68.65 85.73L67.67 86.02L68.07 87.16L68.51 88.25L69 89.28L69.53 90.25L68.37 89.39L67.24 88.47L66.15 87.5L65.12 86.48L64.27 86.5L63.48 86.49L62.75 86.42Z" fill="#0e3bc8"/>
+    <path d="M69.55 63.35L72.97 71.7L73.12 71.7L76.54 63.35L80.41 63.35L80.41 76.61L77.37 76.61L77.37 68.37L77.26 68.37L74.03 76.54L72.05 76.54L68.83 68.33L68.72 68.33L68.72 76.61L65.68 76.61L65.68 63.35L69.55 63.35Z" fill="#dc141e"/>
+    <path d="M85.46 63.35L88.88 71.7L89.03 71.7L92.45 63.35L96.32 63.35L96.32 76.61L93.28 76.61L93.28 68.37L93.17 68.37L89.95 76.54L87.97 76.54L84.74 68.33L84.63 68.33L84.63 76.61L81.59 76.61L81.59 63.35L85.46 63.35Z" fill="#0b36c4"/>
+    <circle cx="81" cy="71" r="25.5" fill="url(#sh_omm)"/>
+    <ellipse cx="74.88" cy="59.78" rx="13.26" ry="6.89" transform="rotate(-26 74.88 59.78)" fill="url(#sp_omm)"/>
+    <path d="M85.59 92.93A22.44 22.44 0 0 0 102.93 75.08" fill="none" stroke="#fff7d6" stroke-width="1.53" stroke-linecap="round" opacity=".34"/>
+  </g>
 </svg>
