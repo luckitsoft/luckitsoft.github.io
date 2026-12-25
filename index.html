@@ -21,6 +21,7 @@ main{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .app p{margin:0 0 24px;color:#e3e9ff;font-size:clamp(15px,1.25vw,18px);max-width:30ch;word-break:keep-all}
 .go{display:inline-block;padding:12px 20px;border-radius:13px;background:#fff;color:#0f1b4c;font-weight:800}
 .app:hover .go,.app:focus-visible .go{background:#ffd34d}
+.os{display:block;margin-top:14px;font-size:14px;font-weight:600;color:#e3e9ff}.os b{color:#ffd34d}
 .app:focus-visible{outline:4px solid #ffd34d;outline-offset:-8px}
 .app img{display:block;width:min(100%,260px);height:auto;justify-self:end;border-radius:28px;border:8px solid #0d1428;transition:transform .25s}
 .app:hover img{transform:translateY(-6px)}
@@ -34,7 +35,7 @@ footer p{margin:0;max-width:110ch;word-break:keep-all}
 <header><img src="./kr/img/clover.svg" alt=""><h1>LUCK<i>it</i></h1></header>
 <main>
  <a class="app kr" href="./kr/" lang="ko"><span><h2>로또LUCKit</h2><p>한국 로또 6/45 번호 생성과 당첨 확인</p><span class="go">한국어 페이지로 가기</span></span><img src="./kr/img/phone-main.png" width="1080" height="1920" alt="로또LUCKit 메인 화면"></a>
- <a class="app us" href="./us/"><span><h2>Powerball LUCKit</h2><p>Number picker and ticket checker for US Powerball</p><span class="go">Go to the US page</span></span><img src="./us/img/phone-main.png" width="1080" height="1920" alt="Powerball LUCKit main screen"></a>
+ <a class="app us" href="./us/"><span><h2>Powerball LUCKit</h2><p>Number picker, playslips by state and ticket scanner for US Powerball</p><span class="go">Go to the US page</span><small class="os"><b>Coming soon</b> for iPhone, iPad &amp; Android</small></span><img src="./us/img/phone-main.png" width="1080" height="1920" alt="Powerball LUCKit main screen"></a>
 </main>
 <footer>
  <p>Contact · 문의: <a href="mailto:luckitsoft@gmail.com">luckitsoft@gmail.com</a></p>
