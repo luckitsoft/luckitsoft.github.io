@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUCKit · 로또LUCKit · Powerball LUCKit</title>
-<meta name="description" content="LUCKit number picker apps: 로또LUCKit for Korea's Lotto 6/45 and Powerball LUCKit for the US.">
+<title>LUCKit · 로또LUCKit · US Lotto LUCKit</title>
+<meta name="description" content="LUCKit number picker apps: 로또LUCKit for Korea's Lotto 6/45 and US Lotto LUCKit for Powerball and Mega Millions.">
 <link rel="canonical" href="https://luckitsoft.github.io/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://luckitsoft.github.io/"><meta property="og:title" content="LUCKit apps"><meta property="og:description" content="로또LUCKit · Powerball LUCKit"><meta property="og:image" content="https://luckitsoft.github.io/kr/img/icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://luckitsoft.github.io/"><meta property="og:title" content="LUCKit apps"><meta property="og:description" content="로또LUCKit · US Lotto LUCKit"><meta property="og:image" content="https://luckitsoft.github.io/kr/img/icon.png">
 <link rel="icon" href="./kr/img/clover.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -25,9 +25,11 @@ main{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .app:focus-visible{outline:4px solid #ffd34d;outline-offset:-8px}
 .app img{display:block;width:min(100%,260px);height:auto;justify-self:end;border-radius:28px;border:8px solid #0d1428;transition:transform .25s}
 .app:hover img{transform:translateY(-6px)}
+.shots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));align-items:start;justify-self:end;width:min(100%,360px)}
+.shots img{grid-row:1;width:100%}.shots .front{grid-column:1/17;z-index:1;margin-top:42%;box-shadow:0 18px 44px -10px rgba(4,8,30,.7)}.shots .back{grid-column:5/-1}
 footer{padding:20px max(4vw,16px) 28px;font-size:13px;color:#bcc6e8;display:grid;gap:6px}footer a{color:#fff}
 footer p{margin:0;max-width:110ch;word-break:keep-all}
-@media(max-width:860px){main{grid-template-columns:1fr}.app{min-height:0;padding-block:36px 0;align-items:start}.app img{align-self:end;margin-bottom:-60px;width:min(100%,190px);border-width:6px;border-radius:24px}.app>span{padding-bottom:36px}}
+@media(max-width:860px){main{grid-template-columns:1fr}.app{min-height:0;padding-block:36px 0;align-items:start}.app img{align-self:end;margin-bottom:-60px;width:min(100%,190px);border-width:6px;border-radius:24px}.app>span:first-child{padding-bottom:36px}.shots{align-self:end;margin-bottom:-60px;width:min(100%,250px)}.shots img{align-self:start;width:100%;margin-bottom:0;border-width:5px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.app img{transition:none}}
 </style>
 </head>
@@ -35,11 +37,11 @@ footer p{margin:0;max-width:110ch;word-break:keep-all}
 <header><img src="./kr/img/clover.svg" alt=""><h1>LUCK<i>it</i></h1></header>
 <main>
  <a class="app kr" href="./kr/" lang="ko"><span><h2>로또LUCKit</h2><p>한국 로또 6/45 번호 생성과 당첨 확인</p><span class="go">한국어 페이지로 가기</span></span><img src="./kr/img/phone-main.png" width="1080" height="1920" alt="로또LUCKit 메인 화면"></a>
- <a class="app us" href="./us/"><span><h2>Powerball LUCKit</h2><p>Number picker, playslips by state and ticket scanner for US Powerball</p><span class="go">Go to the US page</span><small class="os"><b>Coming soon</b> for iPhone, iPad &amp; Android</small></span><img src="./us/img/phone-main.png" width="1080" height="1920" alt="Powerball LUCKit main screen"></a>
+ <a class="app us" href="./us/"><span><h2>US Lotto LUCKit</h2><p>Number picker, playslips by state and ticket scanner for Powerball and Mega&nbsp;Millions</p><span class="go">Go to the US page</span><small class="os"><b>Coming soon</b> for iPhone, iPad &amp; Android</small></span><span class="shots"><img class="back" src="./us/img/home-megamillions.png" width="648" height="1152" alt="US Lotto LUCKit with Mega Millions selected"><img class="front" src="./us/img/home-powerball.png" width="648" height="1152" alt="US Lotto LUCKit with Powerball selected"></span></a>
 </main>
 <footer>
  <p>Contact · 문의: <a href="mailto:luckitsoft@gmail.com">luckitsoft@gmail.com</a></p>
- <p>Independent, unofficial apps. Not affiliated with any lottery operator. Powerball® is a trademark of the Multi-State Lottery Association.</p>
+ <p>Independent, unofficial apps. Not affiliated with any lottery operator. Powerball® is a trademark of the Multi-State Lottery Association. Mega Millions® is a trademark of its respective owner.</p>
  <p lang="ko">동행복권 등 복권 사업자와 무관한 개인 개발 앱이며, 당첨을 보장하지 않습니다.</p>
 </footer>
 </body>
