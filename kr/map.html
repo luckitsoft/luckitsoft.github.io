@@ -10,6 +10,7 @@
 html,body,#map{margin:0;width:100%;height:100%;overflow:hidden;background:#eceeea}
 body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
 .at{position:relative;width:0;height:0}
+.at.ghost{position:absolute;z-index:5;pointer-events:none}
 .pin{position:absolute;left:-17px;top:-17px;box-sizing:border-box;width:34px;height:34px;border-radius:50%;background:#ffcf4a;border:3px solid #fff;box-shadow:0 2px 5px rgba(15,27,76,.33);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#0f1b4c;line-height:1;cursor:pointer}
 .pin.long{font-size:12px}
 .pin.on{left:-23px;top:-55px;width:46px;height:46px;background:#0f1b4c;color:#fff;font-size:20px}
@@ -31,7 +32,7 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
    하는 말: ready · fail · pin(핀 누름) · tap(빈 곳 누름) · moved(지도를 옮겼는지) · area(보이는 범위) */
 (function(){
  var KEY='9eae7dbe20aaa505589547d909849dd8',APP=['https://appassets.androidplatform.net','luckit://app'];
- var box=document.getElementById('map'),map,K,pins=[],me=null,circle=null,on=-1,center=null,base=null,level=0,auto=true,last='',shown=null,edge=[0,0,0,0],size='',hit=false,slid=false,down=false,from=[0,0],before=null,NEAR=4;
+ var box=document.getElementById('map'),map,K,pins=[],me=null,circle=null,on=-1,center=null,base=null,level=0,auto=true,last='',shown=null,edge=[0,0,0,0],size='',hit=false,slid=false,down=false,from=[0,0],before=null,NEAR=4,trip=null,home=null,ghost=null,calm=0;
  // PC에서 앱 화면을 미리 볼 때 쓰는 주소
  function known(o){return APP.indexOf(o)>=0||/^http:\/\/localhost:9\d{3}$/.test(o)}
  function say(t,o){o=o||{};o.t=t;o.luckit=1;parent.postMessage(o,'*')}
@@ -48,6 +49,60 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
   if(far)before=null; // 손으로 옮겼으면 목록으로 돌아가도 그 자리에 둔다
   say('moved',{far:far});
  }
+ // 순간이동하지 않고 보던 지도에서 이어서 움직인다. goal은 도착한 모습을 바로 만드는 함수, spot은 눈으로 따라갈 곳(가게나 내 위치)
+ // 멀면 목적지가 보일 때까지 넓힌 뒤, 옮기고, spot을 붙잡은 채 확대한다
+ function halt(){if(!trip)return;clearTimeout(trip.timer);cancelAnimationFrame(trip.frame);mark();trip=null}
+ // 카카오 지도는 확대하는 동안 핀을 숨기므로 같은 모양을 그 자리에 대신 보여 준다
+ function mark(node,at){
+  if(ghost){ghost.remove();ghost=null}
+  if(node){ghost=node.cloneNode(true);ghost.classList.add('ghost');ghost.style.left=at.x+'px';ghost.style.top=at.y+'px';document.body.appendChild(ghost)}
+ }
+ // 확대하는 중에 내린 확대 명령은 카카오 지도가 무시하므로, 하던 확대가 끝난 다음에 한다
+ function rest(){return Math.max(0,calm-Date.now())}
+ function land(goal){
+  if(!rest()){goal();return}
+  var t=trip={goal:goal,moving:false};
+  t.timer=setTimeout(function(){if(trip===t){trip=null;goal()}},rest());
+ }
+ function go(goal,spot,node){
+  halt();
+  if(document.hidden){home=null;goal();return}
+  var t=trip={goal:goal,moving:false};
+  // 카드가 열리고 닫히며 지도 높이가 바뀐 다음에 출발한다
+  t.timer=setTimeout(function(){
+   if(trip!==t)return;
+   t.moving=true;
+   var w=box.clientWidth,h=box.clientHeight,a=map.getCenter(),from=map.getLevel();goal();
+   var to=map.getLevel(),f=point(spot);map.setLevel(from);map.setCenter(a);center=a;
+   var q=point(spot),gap=Math.max(Math.abs(q.x-f.x)/w,Math.abs(q.y-f.y)/h),top=Math.max(from,to);
+   gap/=Math.pow(2,top-from);while(top<13&&gap>.9){top++;gap/=2}
+   if(gap<.004&&from===to){end();return}
+   var each=Math.ceil((top-from)/2)+Math.ceil((top-to)/2)>3?210:300;
+   function end(){goal();trip=null;home=null;setTimeout(function(){if(!trip)mark()},60)}
+   function zoom(target,next){
+    var now=map.getLevel();if(now===target){next();return}
+    var p=point(spot),seen=p.x>0&&p.y>0&&p.x<w&&p.y<h,o={animate:{duration:each}};
+    if(seen){o.anchor=spot;if(!ghost)mark(node,p)}
+    map.setLevel(now<target?Math.min(target,now+2):Math.max(target,now-2),o);
+    calm=Date.now()+each+40;
+    t.timer=setTimeout(function(){if(trip===t)zoom(target,next)},each+40);
+   }
+   function pan(next){
+    mark();
+    var p=point(spot),c=map.getCenter(),b=map.getProjection().coordsFromContainerPoint(new K.Point(w/2+p.x-f.x,h/2+p.y-f.y));
+    var y=c.getLat(),x=c.getLng(),dy=b.getLat()-y,dx=b.getLng()-x,start=0,ms=gap<.004?1:320+Math.min(1,gap)*380;
+    function step(now){
+     if(trip!==t)return;if(!start)start=now;
+     var k=Math.min(1,(now-start)/ms),e=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;
+     auto=true;map.setCenter(new K.LatLng(y+dy*e,x+dx*e));
+     if(k<1)t.frame=requestAnimationFrame(step);else next();
+    }
+    t.frame=requestAnimationFrame(step);
+   }
+   zoom(top,function(){pan(function(){zoom(to,end)})});
+  },Math.max(70,rest()));
+ }
+ function spotOf(i){return new K.LatLng(pins[i].p[0],pins[i].p[1])}
  function margins(m){edge=m.edge;box.style.setProperty('--low',(m.low||0)+'px')}
  function fit(){
   auto=true;last='fit';
@@ -58,18 +113,22 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
   settle();
  }
  function show(m){
+  var dot;
+  // 내 위치로 갈 때만 이어서 움직인다. 처음 열 때와 지역을 바꿀 때는 바로 보여 준다
+  var smooth=m.fit&&m.me&&shown&&shown.view.length;
+  halt();home=null;
   pins.forEach(function(p){p.o.setMap(null)});pins=[];on=-1;shown=m;before=null;margins(m);
   if(me){me.setMap(null);me=null}if(circle){circle.setMap(null);circle=null}
   if(m.me){
    if(m.me[2]>150)circle=new K.Circle({map:map,center:new K.LatLng(m.me[0],m.me[1]),radius:m.me[2],strokeWeight:0,strokeOpacity:0,fillColor:'#2f6bff',fillOpacity:.1});
-   var dot=el('me');if(!circle)dot.insertBefore(el('ring').firstChild,dot.firstChild);
+   dot=el('me');if(!circle)dot.insertBefore(el('ring').firstChild,dot.firstChild);
    me=put(m.me[0],m.me[1],dot,1);
   }
   m.pins.forEach(function(p,i){
    var node=el('pin'+(i>98?' long':''),String(i+1));node.firstChild.onclick=function(){if(!slid){hit=true;say('pin',{i:i})}};
    pins.push({o:put(p[0],p[1],node,500-i),b:node.firstChild,p:p});
   });
-  if(m.fit)fit();else{auto=true;last='';settle()}
+  if(smooth){auto=true;last='fit';go(fit,new K.LatLng(m.me[0],m.me[1]),dot)}else if(m.fit){auto=true;last='fit';land(fit)}else{auto=true;last='';settle()}
  }
  // 앱의 카드와 버튼에 가려지지 않는 자리 [왼쪽, 위, 오른쪽, 아래]. 핀 끝이 이 안에 있어야 다 보인다
  function clear(){
@@ -82,7 +141,7 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
   if(!pins[on])return;
   var q=pins[on].p,a=point(new K.LatLng(q[0],q[1])),c=clear();
   if(a.x>=c[0]&&a.x<=c[2]&&a.y>=c[1]&&a.y<=c[3])return;
-  auto=true;map.panBy(Math.round(a.x-(c[0]+c[2])/2),Math.round(a.y-(c[1]+c[3])/2));
+  last='select';go(place,spotOf(on),pins[on].b.parentNode);
  }
  // 고른 가게를 보이는 자리 가운데에 놓는다
  function place(){
@@ -94,20 +153,24 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
  }
  // 멀리서 보고 있었으면 길이 보일 만큼 확대한다. 목록으로 돌아가면 보던 지도로 되돌린다
  function select(m){
-  auto=true;
+  auto=true;halt();
   if(pins[on]){pins[on].b.classList.remove('on');pins[on].o.setZIndex(500-on)}
-  var first=on<0;on=m.i;margins(m);
+  var first=on<0,was=on;on=m.i;margins(m);
   if(!pins[on]){
    var old=before;before=null;last='';
-   if(old){map.setLevel(old.level);map.setCenter(old.center);settle();if(old.fit)last='fit'}
+   if(old){
+    if(old.fit)last='fit';
+    go(function(){auto=true;map.setLevel(old.level);map.setCenter(old.center);settle()},spotOf(was),pins[was].b.parentNode);home=old;
+   }
    return;
   }
   pins[on].b.classList.add('on');pins[on].o.setZIndex(900);
   if(map.getLevel()>NEAR){
-   if(first)before={fit:last==='fit',center:map.getCenter(),level:map.getLevel()};
-   last='place';map.setLevel(NEAR);place();
+   if(first)before=home||{fit:last==='fit',center:map.getCenter(),level:map.getLevel()};
+   home=null;last='place';go(function(){map.setLevel(NEAR);place()},spotOf(on),pins[on].b.parentNode);
   }else{
-   last='select';setTimeout(function(){if(last==='select')reveal()},80);
+   if(first)before=home;home=null;
+   last='select';setTimeout(function(){if(last==='select')reveal()},Math.max(80,rest()));
   }
  }
  function area(){
@@ -119,11 +182,12 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
  function resized(){
   var now=box.clientWidth+'x'+box.clientHeight;if(!map||!box.clientWidth||!box.clientHeight||now===size)return;size=now;if(!down)auto=true;
   map.relayout();if(center)map.setCenter(center);
+  if(trip){if(!trip.moving)return;var goal=trip.goal;halt();home=null;land(goal);return} // 움직이는 중에 크기가 바뀌면 바로 도착한다
   if(last==='fit'&&shown&&box.clientHeight>=160)fit();else if(last==='place')place();else if(last==='select')reveal();else settle();
  }
  addEventListener('resize',resized);
  // 손으로 만진 뒤의 움직임만 '옮겼다'고 본다
- ['pointerdown','touchstart','mousedown','wheel'].forEach(function(n){box.addEventListener(n,function(){auto=false;if(last==='fit')last='';else if(last==='place')last='select'},{capture:true,passive:true})});
+ ['pointerdown','touchstart','mousedown','wheel'].forEach(function(n){box.addEventListener(n,function(){halt();home=null;auto=false;if(last==='fit')last='';else if(last==='place')last='select'},{capture:true,passive:true})});
  // 핀 위에서 시작해도 지도를 밀 수 있게 하고, 민 뒤에 이어지는 누름은 무시한다
  ['pointerdown','touchstart','mousedown'].forEach(function(n){box.addEventListener(n,function(e){var p=e.touches?e.touches[0]:e;from=[p.clientX,p.clientY];slid=hit=false;down=true},{capture:true,passive:true})});
  ['pointermove','touchmove','mousemove'].forEach(function(n){addEventListener(n,function(e){var p=e.touches?e.touches[0]:e;if(Math.hypot(p.clientX-from[0],p.clientY-from[1])>8)slid=true},{capture:true,passive:true})});
