@@ -31,7 +31,9 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
    하는 말: ready · fail · pin(핀 누름) · tap(빈 곳 누름) · moved(지도를 옮겼는지) · area(보이는 범위) */
 (function(){
  var KEY='9eae7dbe20aaa505589547d909849dd8',APP=['https://appassets.androidplatform.net','luckit://app'];
- var box=document.getElementById('map'),map,K,pins=[],me=null,circle=null,on=-1,center=null,base=null,level=0,auto=true,last='',shown=null,edge=[0,0,0,0],size='',hit=false,slid=false,down=false,from=[0,0];
+ var box=document.getElementById('map'),map,K,pins=[],me=null,circle=null,on=-1,center=null,base=null,level=0,auto=true,last='',shown=null,edge=[0,0,0,0],size='',hit=false,slid=false,down=false,from=[0,0],before=null,NEAR=4;
+ // PC에서 앱 화면을 미리 볼 때 쓰는 주소
+ function known(o){return APP.indexOf(o)>=0||/^http:\/\/localhost:9\d{3}$/.test(o)}
  function say(t,o){o=o||{};o.t=t;o.luckit=1;parent.postMessage(o,'*')}
  if(parent===window)return;
 
@@ -42,8 +44,9 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
  function settle(){center=map.getCenter();if(auto){base=center;level=map.getLevel()}}
  function idle(){
   settle();if(auto)return;
-  var a=point(base);
-  say('moved',{far:map.getLevel()!==level||Math.hypot(a.x-box.clientWidth/2,a.y-box.clientHeight/2)>=40});
+  var a=point(base),far=map.getLevel()!==level||Math.hypot(a.x-box.clientWidth/2,a.y-box.clientHeight/2)>=40;
+  if(far)before=null; // 손으로 옮겼으면 목록으로 돌아가도 그 자리에 둔다
+  say('moved',{far:far});
  }
  function margins(m){edge=m.edge;box.style.setProperty('--low',(m.low||0)+'px')}
  function fit(){
@@ -55,7 +58,7 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
   settle();
  }
  function show(m){
-  pins.forEach(function(p){p.o.setMap(null)});pins=[];on=-1;shown=m;margins(m);
+  pins.forEach(function(p){p.o.setMap(null)});pins=[];on=-1;shown=m;before=null;margins(m);
   if(me){me.setMap(null);me=null}if(circle){circle.setMap(null);circle=null}
   if(m.me){
    if(m.me[2]>150)circle=new K.Circle({map:map,center:new K.LatLng(m.me[0],m.me[1]),radius:m.me[2],strokeWeight:0,strokeOpacity:0,fillColor:'#2f6bff',fillOpacity:.1});
@@ -68,21 +71,44 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
   });
   if(m.fit)fit();else{auto=true;last='';settle()}
  }
- // 고른 가게가 화면 밖이거나 앱의 카드와 버튼에 가려지면 보이는 자리로 옮긴다
+ // 앱의 카드와 버튼에 가려지지 않는 자리 [왼쪽, 위, 오른쪽, 아래]. 핀 끝이 이 안에 있어야 다 보인다
+ function clear(){
+  var w=box.clientWidth,h=box.clientHeight,l=edge[3]+27,r=w-edge[1]-27,t=edge[0]+59,b=h-edge[2]-8;
+  if(r<l){l=30;r=w-30}if(b<t){t=59;b=h-12}
+  return [l,t,r,b];
+ }
+ // 고른 가게가 화면 밖이거나 가려지면 보이는 자리로 옮긴다
  function reveal(){
   if(!pins[on])return;
-  var q=pins[on].p,a=point(new K.LatLng(q[0],q[1])),w=box.clientWidth,h=box.clientHeight,l=edge[3]+27,r=w-edge[1]-27,t=edge[0]+59,b=h-edge[2]-8;
-  if(r<l){l=30;r=w-30}if(b<t){t=59;b=h-12}
-  if(a.x>=l&&a.x<=r&&a.y>=t&&a.y<=b)return;
-  auto=true;map.panBy(Math.round(a.x-(l+r)/2),Math.round(a.y-(t+b)/2));
+  var q=pins[on].p,a=point(new K.LatLng(q[0],q[1])),c=clear();
+  if(a.x>=c[0]&&a.x<=c[2]&&a.y>=c[1]&&a.y<=c[3])return;
+  auto=true;map.panBy(Math.round(a.x-(c[0]+c[2])/2),Math.round(a.y-(c[1]+c[3])/2));
  }
+ // 고른 가게를 보이는 자리 가운데에 놓는다
+ function place(){
+  if(!pins[on])return;
+  var q=pins[on].p,c=clear(),w=box.clientWidth,h=box.clientHeight;
+  auto=true;map.setCenter(new K.LatLng(q[0],q[1]));
+  map.setCenter(map.getProjection().coordsFromContainerPoint(new K.Point(w-(c[0]+c[2])/2,h-(c[1]+c[3])/2)));
+  settle();
+ }
+ // 멀리서 보고 있었으면 길이 보일 만큼 확대한다. 목록으로 돌아가면 보던 지도로 되돌린다
  function select(m){
   auto=true;
   if(pins[on]){pins[on].b.classList.remove('on');pins[on].o.setZIndex(500-on)}
-  on=m.i;margins(m);
-  if(!pins[on]){last='';return}
-  pins[on].b.classList.add('on');pins[on].o.setZIndex(900);last='select';
-  setTimeout(function(){if(last==='select')reveal()},80);
+  var first=on<0;on=m.i;margins(m);
+  if(!pins[on]){
+   var old=before;before=null;last='';
+   if(old){map.setLevel(old.level);map.setCenter(old.center);settle();if(old.fit)last='fit'}
+   return;
+  }
+  pins[on].b.classList.add('on');pins[on].o.setZIndex(900);
+  if(map.getLevel()>NEAR){
+   if(first)before={fit:last==='fit',center:map.getCenter(),level:map.getLevel()};
+   last='place';map.setLevel(NEAR);place();
+  }else{
+   last='select';setTimeout(function(){if(last==='select')reveal()},80);
+  }
  }
  function area(){
   var w=box.clientWidth,h=box.clientHeight,pr=map.getProjection(),a=pr.coordsFromContainerPoint(new K.Point(14,h-edge[2]-14)),b=pr.coordsFromContainerPoint(new K.Point(w-14,14)),c=map.getCenter();
@@ -93,17 +119,17 @@ body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highligh
  function resized(){
   var now=box.clientWidth+'x'+box.clientHeight;if(!map||!box.clientWidth||!box.clientHeight||now===size)return;size=now;if(!down)auto=true;
   map.relayout();if(center)map.setCenter(center);
-  if(last==='fit'&&shown&&box.clientHeight>=160)fit();else if(last==='select')reveal();else settle();
+  if(last==='fit'&&shown&&box.clientHeight>=160)fit();else if(last==='place')place();else if(last==='select')reveal();else settle();
  }
  addEventListener('resize',resized);
  // 손으로 만진 뒤의 움직임만 '옮겼다'고 본다
- ['pointerdown','touchstart','mousedown','wheel'].forEach(function(n){box.addEventListener(n,function(){auto=false;if(last==='fit')last=''},{capture:true,passive:true})});
+ ['pointerdown','touchstart','mousedown','wheel'].forEach(function(n){box.addEventListener(n,function(){auto=false;if(last==='fit')last='';else if(last==='place')last='select'},{capture:true,passive:true})});
  // 핀 위에서 시작해도 지도를 밀 수 있게 하고, 민 뒤에 이어지는 누름은 무시한다
  ['pointerdown','touchstart','mousedown'].forEach(function(n){box.addEventListener(n,function(e){var p=e.touches?e.touches[0]:e;from=[p.clientX,p.clientY];slid=hit=false;down=true},{capture:true,passive:true})});
  ['pointermove','touchmove','mousemove'].forEach(function(n){addEventListener(n,function(e){var p=e.touches?e.touches[0]:e;if(Math.hypot(p.clientX-from[0],p.clientY-from[1])>8)slid=true},{capture:true,passive:true})});
  ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(n){addEventListener(n,function(){down=false},{capture:true,passive:true})});
  addEventListener('message',function(e){
-  if(e.source!==parent||APP.indexOf(e.origin)<0||!map||!e.data)return;
+  if(e.source!==parent||!known(e.origin)||!map||!e.data)return;
   var m=e.data;if(m.t==='show')show(m);else if(m.t==='select')select(m);else if(m.t==='area')area();
  });
 
