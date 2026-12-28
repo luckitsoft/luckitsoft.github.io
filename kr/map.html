@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>로또LUCKit 판매점 지도</title>
+<style>
+html,body,#map{margin:0;width:100%;height:100%;overflow:hidden;background:#eceeea}
+body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+.at{position:relative;width:0;height:0}
+.pin{position:absolute;left:-17px;top:-17px;box-sizing:border-box;width:34px;height:34px;border-radius:50%;background:#ffcf4a;border:3px solid #fff;box-shadow:0 2px 5px rgba(15,27,76,.33);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#0f1b4c;line-height:1;cursor:pointer}
+.pin.long{font-size:12px}
+.pin.on{left:-23px;top:-55px;width:46px;height:46px;background:#0f1b4c;color:#fff;font-size:20px}
+.pin.on.long{font-size:16px}
+.pin.on::after{content:"";position:absolute;left:50%;top:100%;margin:1px 0 0 -7px;border:7px solid transparent;border-top:9px solid #0f1b4c;border-bottom:0}
+.me,.ring{position:absolute;box-sizing:border-box;border-radius:50%;pointer-events:none}
+.ring{left:-42px;top:-42px;width:84px;height:84px;background:rgba(47,107,255,.12)}
+.me{left:-10px;top:-10px;width:20px;height:20px;background:#2f6bff;border:4px solid #fff;box-shadow:0 0 0 1px rgba(47,107,255,.33),0 2px 6px rgba(0,0,0,.27)}
+/* 앱의 목록이 지도 아래쪽을 조금 덮으므로 카카오 로고와 축척을 그만큼 올린다 */
+#map>div:nth-child(2){bottom:var(--low,0px)!important}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+'use strict';
+/* 로또LUCKit 앱의 판매점 화면이 불러 쓰는 지도. 앱(부모 화면)과 메시지로만 이야기하고, 아무것도 저장하거나 보내지 않는다.
+   받는 말: show(판매점과 내 위치 그리기) · select(고른 가게) · area(지금 보이는 범위 묻기)
+   하는 말: ready · fail · pin(핀 누름) · tap(빈 곳 누름) · moved(지도를 옮겼는지) · area(보이는 범위) */
+(function(){
+ var KEY='9eae7dbe20aaa505589547d909849dd8',APP=['https://appassets.androidplatform.net','luckit://app'];
+ var box=document.getElementById('map'),map,K,pins=[],me=null,circle=null,on=-1,center=null,base=null,level=0,auto=true,last='',shown=null,edge=[0,0,0,0],size='',hit=false,slid=false,down=false,from=[0,0];
+ function say(t,o){o=o||{};o.t=t;o.luckit=1;parent.postMessage(o,'*')}
+ if(parent===window)return;
+
+ function el(cls,text){var a=document.createElement('div'),b=document.createElement('div');a.className='at';b.className=cls;b.textContent=text||'';a.appendChild(b);return a}
+ function put(lat,lng,node,z){return new K.CustomOverlay({map:map,position:new K.LatLng(lat,lng),content:node,xAnchor:0,yAnchor:0,zIndex:z})}
+ function point(p){return map.getProjection().containerPointFromCoords(p)}
+ // 앱이 직접 옮긴 자리를 '마지막으로 찾은 자리'로 삼는다
+ function settle(){center=map.getCenter();if(auto){base=center;level=map.getLevel()}}
+ function idle(){
+  settle();if(auto)return;
+  var a=point(base);
+  say('moved',{far:map.getLevel()!==level||Math.hypot(a.x-box.clientWidth/2,a.y-box.clientHeight/2)>=40});
+ }
+ function margins(m){edge=m.edge;box.style.setProperty('--low',(m.low||0)+'px')}
+ function fit(){
+  auto=true;last='fit';
+  if(!shown.view.length){map.setLevel(13);map.setCenter(new K.LatLng(36.2,127.9));settle();return}
+  var b=new K.LatLngBounds();shown.view.forEach(function(p){b.extend(new K.LatLng(p[0],p[1]))});
+  map.setBounds(b,edge[0]+26,edge[1]+26,edge[2]+26,edge[3]+26);
+  if(map.getLevel()<3)map.setLevel(3);
+  settle();
+ }
+ function show(m){
+  pins.forEach(function(p){p.o.setMap(null)});pins=[];on=-1;shown=m;margins(m);
+  if(me){me.setMap(null);me=null}if(circle){circle.setMap(null);circle=null}
+  if(m.me){
+   if(m.me[2]>150)circle=new K.Circle({map:map,center:new K.LatLng(m.me[0],m.me[1]),radius:m.me[2],strokeWeight:0,strokeOpacity:0,fillColor:'#2f6bff',fillOpacity:.1});
+   var dot=el('me');if(!circle)dot.insertBefore(el('ring').firstChild,dot.firstChild);
+   me=put(m.me[0],m.me[1],dot,1);
+  }
+  m.pins.forEach(function(p,i){
+   var node=el('pin'+(i>98?' long':''),String(i+1));node.firstChild.onclick=function(){if(!slid){hit=true;say('pin',{i:i})}};
+   pins.push({o:put(p[0],p[1],node,500-i),b:node.firstChild,p:p});
+  });
+  if(m.fit)fit();else{auto=true;last='';settle()}
+ }
+ // 고른 가게가 화면 밖이거나 앱의 카드와 버튼에 가려지면 보이는 자리로 옮긴다
+ function reveal(){
+  if(!pins[on])return;
+  var q=pins[on].p,a=point(new K.LatLng(q[0],q[1])),w=box.clientWidth,h=box.clientHeight,l=edge[3]+27,r=w-edge[1]-27,t=edge[0]+59,b=h-edge[2]-8;
+  if(r<l){l=30;r=w-30}if(b<t){t=59;b=h-12}
+  if(a.x>=l&&a.x<=r&&a.y>=t&&a.y<=b)return;
+  auto=true;map.panBy(Math.round(a.x-(l+r)/2),Math.round(a.y-(t+b)/2));
+ }
+ function select(m){
+  auto=true;
+  if(pins[on]){pins[on].b.classList.remove('on');pins[on].o.setZIndex(500-on)}
+  on=m.i;margins(m);
+  if(!pins[on]){last='';return}
+  pins[on].b.classList.add('on');pins[on].o.setZIndex(900);last='select';
+  setTimeout(function(){if(last==='select')reveal()},80);
+ }
+ function area(){
+  var w=box.clientWidth,h=box.clientHeight,pr=map.getProjection(),a=pr.coordsFromContainerPoint(new K.Point(14,h-edge[2]-14)),b=pr.coordsFromContainerPoint(new K.Point(w-14,14)),c=map.getCenter();
+  auto=true;settle();
+  say('area',{s:a.getLat(),w:a.getLng(),n:b.getLat(),e:b.getLng(),lat:c.getLat(),lng:c.getLng()});
+ }
+ // 목록과 카드가 바뀌면 지도 높이도 바뀐다
+ function resized(){
+  var now=box.clientWidth+'x'+box.clientHeight;if(!map||!box.clientWidth||!box.clientHeight||now===size)return;size=now;if(!down)auto=true;
+  map.relayout();if(center)map.setCenter(center);
+  if(last==='fit'&&shown&&box.clientHeight>=160)fit();else if(last==='select')reveal();else settle();
+ }
+ addEventListener('resize',resized);
+ // 손으로 만진 뒤의 움직임만 '옮겼다'고 본다
+ ['pointerdown','touchstart','mousedown','wheel'].forEach(function(n){box.addEventListener(n,function(){auto=false;if(last==='fit')last=''},{capture:true,passive:true})});
+ // 핀 위에서 시작해도 지도를 밀 수 있게 하고, 민 뒤에 이어지는 누름은 무시한다
+ ['pointerdown','touchstart','mousedown'].forEach(function(n){box.addEventListener(n,function(e){var p=e.touches?e.touches[0]:e;from=[p.clientX,p.clientY];slid=hit=false;down=true},{capture:true,passive:true})});
+ ['pointermove','touchmove','mousemove'].forEach(function(n){addEventListener(n,function(e){var p=e.touches?e.touches[0]:e;if(Math.hypot(p.clientX-from[0],p.clientY-from[1])>8)slid=true},{capture:true,passive:true})});
+ ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(n){addEventListener(n,function(){down=false},{capture:true,passive:true})});
+ addEventListener('message',function(e){
+  if(e.source!==parent||APP.indexOf(e.origin)<0||!map||!e.data)return;
+  var m=e.data;if(m.t==='show')show(m);else if(m.t==='select')select(m);else if(m.t==='area')area();
+ });
+
+ var s=document.createElement('script');
+ s.src='https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey='+KEY;
+ s.onerror=function(){say('fail')};
+ s.onload=function(){
+  if(!window.kakao||!kakao.maps)return say('fail');
+  kakao.maps.load(function(){
+   K=kakao.maps;map=new K.Map(box,{center:new K.LatLng(36.2,127.9),level:13});map.setMaxLevel(13);
+   size=box.clientWidth+'x'+box.clientHeight;settle();
+   K.event.addListener(map,'idle',idle);
+   K.event.addListener(map,'click',function(){setTimeout(function(){if(!hit)say('tap')},30)});
+   say('ready');
+  });
+ };
+ document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
