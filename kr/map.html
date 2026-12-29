@@ -28,7 +28,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
 .pin.on.long{font-size:16px}
 .pin.on::after{content:"";position:absolute;left:50%;top:100%;margin:1px 0 0 -7px;border:7px solid transparent;border-top:9px solid #0f1b4c;border-bottom:0}
 .me,.ring{position:absolute;box-sizing:border-box;border-radius:50%;pointer-events:none}
-.ring{left:-42px;top:-42px;width:84px;height:84px;background:rgba(47,107,255,.12)}
+.ring{left:-25px;top:-25px;width:50px;height:50px;background:rgba(47,107,255,.12)}
 .me{left:-10px;top:-10px;width:20px;height:20px;background:#2f6bff;border:4px solid #fff;box-shadow:0 0 0 1px rgba(47,107,255,.33),0 2px 6px rgba(0,0,0,.27)}
 /* 앱의 목록이 지도 아래쪽을 조금 덮으므로 카카오 로고와 축척을 그만큼 올린다 */
 #map>div:nth-child(2){bottom:var(--low,0px)!important}
@@ -40,7 +40,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
 <script>
 'use strict';
 /* 로또LUCKit 앱의 판매점 화면이 불러 쓰는 지도. 앱(부모 화면)과 메시지로만 이야기하고, 아무것도 저장하거나 보내지 않는다.
-   받는 말: show(판매점과 내 위치 그리기) · select(고른 가게) · here(내가 움직임) · mine(내 위치 버튼) · area(지금 보이는 범위 묻기)
+   받는 말: show(판매점과 내 위치 그리기) · select(고른 가게) · here(내가 움직임) · mine(내 위치 버튼) · shop(고른 가게로 돌아가기) · area(지금 보이는 범위 묻기)
    하는 말: ready · fail · pin(핀 누름) · tap(빈 곳 누름) · moved(지도를 옮겼는지) · area(보이는 범위) */
 (function(){
  var KEY='9eae7dbe20aaa505589547d909849dd8',APP=['https://appassets.androidplatform.net','luckit://app'];
@@ -59,7 +59,8 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   settle();if(auto)return;
   var a=point(base),far=map.getLevel()!==level||Math.hypot(a.x-box.clientWidth/2,a.y-box.clientHeight/2)>=40;
   if(far)before=null; // 손으로 옮겼으면 목록으로 돌아가도 그 자리에 둔다
-  say('moved',{far:far});
+  var p=mine&&point(new K.LatLng(mine[0],mine[1]));
+  say('moved',{far:far,lost:!p||p.x<0||p.y<0||p.x>box.clientWidth||p.y>box.clientHeight-edge[2]}); // lost: 내 위치가 화면 밖으로 나갔는지
  }
  /* ── 순간이동하지 않고 보던 지도에서 이어서 움직이기 ──
     카카오 지도의 확대 애니메이션은 두 단계까지만 되어 여러 번 부르면 뚝뚝 끊긴다. 그래서 축척이 다른 지도를 몇 장 미리 깔아 겹쳐 두고,
@@ -285,6 +286,12 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   if(m.go||!pins[on]){last='mine';auto=true;before=pins[on]?before:null;go(atMine,new K.LatLng(mine[0],mine[1]))}
   else if(together()){last='place';auto=true;go(place,spotOf(on))}
  }
+ // 내 위치를 보다가 고른 가게로 돌아간다
+ function toShop(m){
+  if(!shown||!pins[on])return;
+  if(m.me)mine=m.me;gap=m.gap||'';margins(m);draw();last='place';auto=true;
+  go(function(){if(map.getLevel()>NEAR)map.setLevel(NEAR);place()},spotOf(on));
+ }
  function atMine(){
   if(!mine)return;
   var w=box.clientWidth,h=box.clientHeight;
@@ -317,13 +324,24 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   pins.forEach(function(p){p.o.setMap(null)});pins=[];on=-1;shown=m;before=null;margins(m);
   mine=m.me||m.from||null;gap='';draw();
   m.pins.forEach(function(p,i){
-   var node=el('pin'+(i>98?' long':''),String(i+1));node.firstChild.onclick=function(){if(!slid){hit=true;say('pin',{i:i})}};
-   pins.push({o:put(p[0],p[1],node,500-i),b:node.firstChild,p:p});
+   pins.push(pinAt(i,p,m.names?m.names[i]:i+1));
   });
   if(kept){
    var v=kept;auto=true;last=v.last;before=v.before;
    sit(v);
   }else if(smooth){auto=true;last='fit';go(fit,new K.LatLng(m.me[0],m.me[1]))}else if(m.fit){auto=true;last='fit';fit()}else{auto=true;last='';settle()}
+ }
+ // names: 핀에 적을 순위(없으면 1부터 차례로)
+ function pinAt(i,p,name){
+  var node=el('pin'+(String(name).length>2?' long':''),String(name));node.firstChild.onclick=function(){if(!slid){hit=true;say('pin',{i:i})}};
+  return {o:put(p[0],p[1],node,500-i),b:node.firstChild,p:p};
+ }
+ // 미리 찍어 두지 않은 가게(spot)를 고르면 그 핀만 잠깐 더 찍고, 다른 곳을 고르거나 목록으로 돌아가면 치운다
+ function select(m){
+  var was=on;
+  if(m.spot&&!pins[m.i]){pins[m.i]=pinAt(m.i,m.spot.at,m.spot.name);pins[m.i].extra=true}
+  pick(m);
+  if(was!==on&&pins[was]&&pins[was].extra){pins[was].o.setMap(null);delete pins[was]}
  }
  // 앱의 카드와 버튼에 가려지지 않는 자리 [왼쪽, 위, 오른쪽, 아래]. 핀 끝이 이 안에 있어야 다 보인다
  function clear(){
@@ -356,7 +374,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   settle();
  }
  // 멀리서 보고 있었으면 길이 보일 만큼 확대한다. 목록으로 돌아가면 보던 지도로 되돌린다
- function select(m){
+ function pick(m){
   if(m.keep&&kept&&pins[m.i]){ // 탭을 다녀왔다. 지도는 이미 보던 자리에 있으므로 핀만 다시 고른다
    on=m.i;gap=m.gap||'';margins(m);pins[on].b.classList.add('on');pins[on].o.setZIndex(900);draw();if(kept.again)sit(kept);
    return;
@@ -409,7 +427,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
  addEventListener('message',function(e){
   if(e.source!==parent||!known(e.origin)||!map||!e.data)return;
   resized(); // 카드가 바뀌어 달라진 지도 높이를 먼저 맞춘다. 크기 소식이 명령보다 늦게 오기도 한다
-  var m=e.data;if(m.t==='show')show(m);else if(m.t==='select')select(m);else if(m.t==='here')here(m);else if(m.t==='mine')toMine(m);else if(m.t==='area')area();
+  var m=e.data;if(m.t==='show')show(m);else if(m.t==='select')select(m);else if(m.t==='here')here(m);else if(m.t==='mine')toMine(m);else if(m.t==='shop')toShop(m);else if(m.t==='area')area();
  });
 
  var s=document.createElement('script');
