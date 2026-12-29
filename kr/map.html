@@ -11,7 +11,8 @@ html,body,#map{margin:0;width:100%;height:100%;overflow:hidden;background:#eceee
 body{font-family:system-ui,Roboto,"Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
 .at{position:relative;width:0;height:0}
 path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.1 11!important}
-.gap{position:absolute;transform:translate(-50%,-50%);padding:5px 10px;border-radius:14px;background:#14245f;color:#fff;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 0 0 2px #fff}
+.gap{position:absolute;transform:translate(-50%,-50%);padding:5px 10px;border-radius:14px;background:#14245f;color:#fff;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 0 0 2px #fff;cursor:pointer}
+.gap::after{content:"";position:absolute;left:-8px;right:-8px;top:-9px;bottom:-9px}
 /* 움직이는 동안만 지도 위에 덮는 화면. 카카오 로고와 축척은 그 위에 남는다 */
 #map>div:first-child{z-index:0}
 #fly{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;overflow:hidden;background:#eceeea;pointer-events:none;visibility:hidden}
@@ -44,7 +45,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
    하는 말: ready · fail · pin(핀 누름) · tap(빈 곳 누름) · moved(지도를 옮겼는지) · area(보이는 범위) */
 (function(){
  var KEY='9eae7dbe20aaa505589547d909849dd8',APP=['https://appassets.androidplatform.net','luckit://app'];
- var box=document.getElementById('map'),map,K,pins=[],me=null,circle=null,on=-1,center=null,base=null,level=0,auto=true,last='',shown=null,edge=[0,0,0,0],size='',hit=false,slid=false,down=false,from=[0,0],before=null,NEAR=4,trip=null,home=null,mine=null,meNode=null,lines=[],tag=null,gap='',JOIN=5,turn=0,views={},kept=null,prior=null,landed=0;
+ var box=document.getElementById('map'),map,K,pins=[],me=null,circle=null,on=-1,center=null,base=null,level=0,auto=true,last='',shown=null,edge=[0,0,0,0],size='',hit=false,slid=false,down=false,from=[0,0],before=null,NEAR=4,trip=null,home=null,mine=null,meNode=null,lines=[],tag=null,gap='',JOIN=5,turn=0,views={},kept=null,prior=null,landed=0,quiet=0,low=0;
  // PC에서 앱 화면을 미리 볼 때 쓰는 주소
  function known(o){return APP.indexOf(o)>=0||/^http:\/\/localhost:9\d{3}$/.test(o)}
  function say(t,o){o=o||{};o.t=t;o.luckit=1;parent.postMessage(o,'*')}
@@ -220,7 +221,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   });
  }
  function spotOf(i){return new K.LatLng(pins[i].p[0],pins[i].p[1])}
- function margins(m){edge=m.edge;box.style.setProperty('--low',(m.low||0)+'px')}
+ function margins(m){edge=m.edge;low=m.low||0;box.style.setProperty('--low',low+'px')}
  function fit(){
   auto=true;last='fit';
   if(!shown.view.length){map.setLevel(13);map.setCenter(new K.LatLng(36.2,127.9));settle();return}
@@ -252,7 +253,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   var c=lines.length&&gap&&middle(point(spotOf(on)),point(new K.LatLng(mine[0],mine[1])));
   if(!c){if(tag)tag.setMap(null);return}
   var at=map.getProjection().coordsFromContainerPoint(new K.Point(c[0],c[1]));
-  if(!tag)tag=new K.CustomOverlay({position:at,content:el('gap'),xAnchor:0,yAnchor:0,zIndex:950});
+  if(!tag){tag=new K.CustomOverlay({position:at,content:el('gap'),xAnchor:0,yAnchor:0,zIndex:950});tag.getContent().firstChild.onclick=function(){if(!slid){hit=true;quiet=Date.now()+450;say('gap')}}}
   tag.getContent().firstChild.textContent=gap;tag.setPosition(at);if(!tag.getMap())tag.setMap(map);
  }
  // a와 b를 잇는 선에서 네모 안에 드는 부분 [시작, 끝] (0~1). 없으면 null
@@ -263,9 +264,13 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   });
   return s>=e?null:[s,e];
  }
- function middle(a,b){return within(edge[0]+8,a,b)||within(10,a,b)}
- function within(t,a,b){
-  var w=box.clientWidth,u=box.clientHeight-edge[2]-8,g=clip(a,b,10,t,w-10,u);
+ // 왼쪽 아래의 카카오 로고와 축척에 겹치면 그 위쪽에서 다시 고른다
+ function middle(a,b){
+  var u=box.clientHeight-edge[2]-8,v=box.clientHeight-low-24,pick=function(u){return within(edge[0]+8,a,b,u)||within(10,a,b,u)},c=pick(u);
+  return c&&v<u&&c[0]<180&&c[1]+14>v&&pick(v)||c;
+ }
+ function within(t,a,b,u){
+  var w=box.clientWidth,g=clip(a,b,10,t,w-10,u);
   if(!g)return null;
   var dx=b.x-a.x,dy=b.y-a.y,s=g[0],e=g[1],x=a.x+dx*(s+e)/2,y=a.y+dy*(s+e)/2;
   if(Math.hypot(dx,dy)*(e-s)<130)y=Math.max(a.y+dy*s,a.y+dy*e)+30; // 짧으면 핀을 가리지 않게 아래에
@@ -418,6 +423,8 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   if(last==='fit'&&shown&&box.clientHeight>=160)fit();else if(last==='place')place();else if(last==='mine')atMine();else if(last==='select')reveal();else settle();
  }
  addEventListener('resize',resized);
+ // 거리표를 연달아 누르면 두 번째는 못 본 체한다. 막 시작한 이동이 멈추거나 지도가 확대되지 않게
+ ['pointerdown','touchstart','mousedown','pointerup','touchend','mouseup','click','dblclick'].forEach(function(n){addEventListener(n,function(e){if(Date.now()<quiet){e.stopPropagation();if(e.cancelable)e.preventDefault()}},{capture:true,passive:false})});
  // 손으로 만진 뒤의 움직임만 '옮겼다'고 본다
  ['pointerdown','touchstart','mousedown','wheel'].forEach(function(n){box.addEventListener(n,function(){halt();home=null;landed=0;auto=false;if(last==='fit'||last==='mine')last='';else if(last==='place')last='select'},{capture:true,passive:true})});
  // 핀 위에서 시작해도 지도를 밀 수 있게 하고, 민 뒤에 이어지는 누름은 무시한다
