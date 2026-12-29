@@ -59,7 +59,8 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
  function idle(){
   settle();if(auto)return;
   var a=point(base),far=map.getLevel()!==level||Math.hypot(a.x-box.clientWidth/2,a.y-box.clientHeight/2)>=40;
-  if(far)before=null; // 손으로 옮겼으면 목록으로 돌아가도 그 자리에 둔다
+  // 내 주변에서는 손으로 옮겼으면 목록으로 돌아가도 그 자리에 둔다. 전국을 보는 다른 두 탭은 목록에서 보던 지도로 되돌린다
+  if(far&&!(shown&&(shown.tab==='rank'||shown.tab==='round')))before=null;
   var p=mine&&point(new K.LatLng(mine[0],mine[1]));
   say('moved',{far:far,lost:!p||p.x<0||p.y<0||p.x>box.clientWidth||p.y>box.clientHeight-edge[2]}); // lost: 내 위치가 화면 밖으로 나갔는지
  }
