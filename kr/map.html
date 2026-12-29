@@ -80,7 +80,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
  function plane(p){var c=p.toCoords();return [c.getX(),c.getY()]}
  // 확대 단계 z에서 화면 1px이 뜻하는 거리
  function per(z){
-  if(!unit){var a=new K.LatLng(37.5,127),b=new K.LatLng(37.45,127.05),p=point(a),q=point(b),m=plane(a),n=plane(b);unit=Math.abs(n[0]-m[0])/Math.abs(q.x-p.x)/Math.pow(2,map.getLevel())}
+  if(!unit){var a=new K.LatLng(38.5,124.5),b=new K.LatLng(33.5,130.5),p=point(a),q=point(b),m=plane(a),n=plane(b);unit=Math.abs(n[0]-m[0])/Math.abs(q.x-p.x)/Math.pow(2,map.getLevel());if(Math.abs(unit/.3125-1)<.01)unit=.3125} // 전국 지도에서도 정확하게: 먼 두 점으로 재고, 카카오의 축척값(3단계에서 1px = 1m)에 맞춘다
   return unit*Math.pow(2,z);
  }
  function spotAt(c){return new K.Coords(c[0],c[1]).toLatLng()}
@@ -130,6 +130,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   var first,under,sheets,marks,A,B,sign=null,to,top,up,down,ox,oy,ms1,ms2,ms3,go2,go3,total,asked=performance.now(),stage=0,start=0,gaps=[],prev=0;
   function over(z){return [S[0]-ox*per(z),S[1]+oy*per(z)]} // spot이 도착할 때의 화면 자리에 오는 가운데
   fly.style.display='block';fly.style.opacity='';
+  pool.forEach(function(s){s.el.style.visibility='hidden'}); // 앞선 이동에 쓴 지도가 위에 남아 있으면 지도는 멈춰 있고 점만 움직이는 것처럼 보인다
   first=sheet(0,from,C,w,h);sheets=[first];
   if(!pinBox){
    fly.insertAdjacentHTML('beforeend','<svg><line stroke="#fff" stroke-opacity=".8" stroke-width="11"/><line stroke="#14245f" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 11"/></svg><div class="pins"></div>');
