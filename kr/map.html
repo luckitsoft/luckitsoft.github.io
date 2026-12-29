@@ -19,7 +19,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
 #fly>.sheet{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;visibility:hidden}
 #fly>.sheet>div:nth-child(2){display:none}
 #fly img{transition:none!important}
-.flying #map>div:nth-child(2)>div:first-child{visibility:hidden}
+.flying #map>div:nth-child(2)>div:first-child,.flying #map>div:first-child{visibility:hidden} /* 덮여서 안 보이는 진짜 지도는 그리지 않는다 */
 #fly>svg,#fly>.pins{position:absolute;left:0;top:0;width:100%;height:100%;z-index:50}
 #fly .at{position:absolute;left:0;top:0;will-change:transform}
 .pin{position:absolute;left:-17px;top:-17px;box-sizing:border-box;width:34px;height:34px;border-radius:50%;background:#ffcf4a;border:3px solid #fff;box-shadow:0 2px 5px rgba(15,27,76,.33);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#0f1b4c;line-height:1;cursor:pointer}
@@ -65,6 +65,18 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
     카카오 지도의 확대 애니메이션은 두 단계까지만 되어 여러 번 부르면 뚝뚝 끊긴다. 그래서 축척이 다른 지도를 몇 장 미리 깔아 겹쳐 두고,
     카메라 하나가 그 위를 한 번에 지나가게 한다. 멀면 목적지가 보일 때까지 넓히고, 옮기고, spot을 붙잡은 채 확대한다 */
  var fly=document.getElementById('fly'),pool=[],pinBox=null,lineBox=null,unit=0;
+ // 느린 폰에서는 겹치는 지도 수를 줄인다(움직이는 순서와 시간은 같다). 메모리가 적은 폰은 처음부터, 나머지는 한 번 버벅이면 그다음 이동부터
+ var light=navigator.deviceMemory<=2;
+ // 이동 한 번의 화면 간격들(ms)을 보고 버벅였는지 판단한다. 잠깐 한두 번 멈춘 것과 30프레임 절전 화면, 다른 앱에 다녀온 틈은 버벅임으로 보지 않는다
+ function rough(gaps){
+  var all=0,lost=0,n=0;gaps.forEach(function(g){if(g>1000)return;all+=g;if(g>50){lost+=g;n++}});
+  return all>600&&(n>=3&&lost>all*.25||all/gaps.length>40);
+ }
+ // a에서 b 사이에 깔 지도의 축척(a는 넣고 b는 뺀다). 세 단계보다 성기게 깔면 한 장을 너무 크게 늘리느라 오히려 버벅인다
+ function steps(a,b,step){
+  var r=[],n,i;if(light){n=Math.ceil((b-a)/3);for(i=0;i<n;i++)r.push(Math.round(a+(b-a)*i/n))}else for(i=a;i<b;i+=step)r.push(i);
+  return r;
+ }
  function plane(p){var c=p.toCoords();return [c.getX(),c.getY()]}
  // 확대 단계 z에서 화면 1px이 뜻하는 거리
  function per(z){
@@ -115,7 +127,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
  function soar(t,goal,spot){
   t.moving=true;
   var w=box.clientWidth,h=box.clientHeight,from=map.getLevel(),C=plane(map.getCenter()),S=plane(spot),q=point(spot);
-  var first,under,sheets,marks,A,B,sign=null,to,top,up,down,ox,oy,ms1,ms2,ms3,go2,go3,total,asked=performance.now(),stage=0,start=0;
+  var first,under,sheets,marks,A,B,sign=null,to,top,up,down,ox,oy,ms1,ms2,ms3,go2,go3,total,asked=performance.now(),stage=0,start=0,gaps=[],prev=0;
   function over(z){return [S[0]-ox*per(z),S[1]+oy*per(z)]} // spot이 도착할 때의 화면 자리에 오는 가운데
   fly.style.display='block';fly.style.opacity='';
   first=sheet(0,from,C,w,h);sheets=[first];
@@ -134,7 +146,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   function plan(){
    goal(); // 덮은 아래에서 진짜 지도는 먼저 도착해 둔다
    to=map.getLevel();
-   var f=point(spot),n=1,z,E,u,far;
+   var f=point(spot),n=1,E,u,far;
    // 멀리 있던 가게에서 보던 지도로 돌아갈 때처럼 spot이 도착 화면에 없으면, 도착 화면의 가운데를 붙잡는다
    if(!(f.x>=0&&f.y>=0&&f.x<=w&&f.y<=h)){S=plane(map.getCenter());f={x:w/2,y:h/2};q={x:w/2+(S[0]-C[0])/per(from),y:h/2-(S[1]-C[1])/per(from)}}
    ox=f.x-w/2;oy=f.y-h/2;top=Math.max(from,to);
@@ -143,8 +155,9 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
    if(far<.004&&from===to)return false;
    up=top-from;down=top-to;E=over(top);u=per(top);
    under=sheet(n++,top,[(C[0]+E[0])/2,(C[1]+E[1])/2],Math.ceil(Math.min(w*3,w+Math.abs(E[0]-C[0])/u)),Math.ceil(Math.min(h*3,h+Math.abs(E[1]-C[1])/u)));
-   for(z=from+(up>6?3:2);z<top;z+=up>6?3:2)sheets.push(sheet(n++,z,C,w,h));
-   for(z=to;z<top;z+=2)sheets.push(sheet(n++,z,over(z),w,h));
+   steps(from,top,up>6?3:2).slice(1).forEach(function(z){sheets.push(sheet(n++,z,C,w,h))});
+   steps(to,top,2).forEach(function(z){sheets.push(sheet(n++,z,over(z),w,h))});
+   if(light)pool.splice(Math.max(n,7)).forEach(function(s){fly.removeChild(s.el)}); // 안 쓰는 지도는 버려 메모리를 비운다
    sheets.sort(function(p,r){return p.z-r.z});
    sheets.push(under);under.el.style.zIndex=1;
    sheets.forEach(function(s){if(s!==first)s.shown=-1});
@@ -181,7 +194,7 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
   t.frame=requestAnimationFrame(function step(now){
    if(trip!==t)return;
    var late=now-asked,x,z,p,e;
-   // 0: 지금 화면과 똑같은 지도가 준비되면 덮는다  1: 가장 넓은 지도가 준비되면 출발한다. 느린 인터넷에서도 오래 기다리지 않는다
+   // 0: 지금 화면과 똑같은 지도가 준비되면 덮는다  1: 가장 넓은 지도가 준비되면 출발한다. 느린 인터넷에서도 오래 기다리지 않는다. 느린 폰은 그림을 다 받은 뒤 출발해야 덜 끊긴다
    if(stage===0){
     if(!ready(first,now)&&late<500){t.frame=requestAnimationFrame(step);return}
     paint(now,from,C);fly.className='on';document.body.className='flying';stage=1;asked=now;
@@ -189,15 +202,17 @@ path[style*="rgb(20, 36, 95)"]{stroke-linecap:round!important;stroke-dasharray:.
     t.frame=requestAnimationFrame(step);return;
    }
    if(stage===1){
-    if(!ready(under,now)&&late<400){t.frame=requestAnimationFrame(step);return}
+    if(light?late<900&&!sheets.every(function(s){return ready(s,now)}):!ready(under,now)&&late<400){t.frame=requestAnimationFrame(step);return}
     stage=2;start=now;
-   }
+   }else gaps.push(now-prev);
+   prev=now;
    x=Math.min(total,now-start);
    z=x<go3?from+up*wave(up?x/ms1:1):top-down*wave(down?(x-go3)/ms3:1);
    p=wave(ms2?(x-go2)/ms2:1);e=over(z);
    paint(now,z,[C[0]+(e[0]-C[0])*p,C[1]+(e[1]-C[1])*p]);
    if(x<total){t.frame=requestAnimationFrame(step);return}
-   done();goal();
+   if(rough(gaps))light=true;
+   done();goal();document.body.className='';
    var last=turn,left=8;
    (function fade(){if(turn!==last)return;if(left--){fly.style.opacity=left/8;requestAnimationFrame(fade)}else clearFly()})();
   });
