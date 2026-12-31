@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>로또LUCKit (럭킷) · 희귀 패턴을 걸러 내는 로또 번호 생성기</title>
-<meta name="description" content="8,145,060개 전체 조합을 7종 패턴·범위 필터로 걸러 내고, 3D 추첨기 · OMR 미리보기 · QR 당첨 확인 · 역대 통계 분석까지 한 번에 제공하는 Android · iOS 앱 로또LUCKit.">
+<title>로또LUCKit (럭킷) · 로또 번호 생성 · QR 당첨 확인 · 판매점 찾기</title>
+<meta name="description" content="희귀 패턴을 걸러 내는 로또 번호 생성, QR 당첨 확인, 내 주변 로또 판매점과 회차별 1등 판매점 지도, 번호 예약 알림, 역대 통계까지 담은 앱 로또LUCKit.">
 <link rel="canonical" href="https://luckitsoft.github.io/kr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luckitsoft.github.io/kr/">
-<meta property="og:title" content="로또LUCKit (럭킷) · 희귀 패턴 제거 로또 번호 생성기">
-<meta property="og:description" content="7종 패턴·범위 필터, 3D 추첨기, OMR 미리보기, QR 당첨 확인 및 역대 전 회차 통계 분석을 한 앱에 담았습니다.">
+<meta property="og:title" content="로또LUCKit (럭킷) · 로또 번호 생성 · 판매점 찾기">
+<meta property="og:description" content="번호 생성, QR 당첨 확인, 로또 판매점 지도, 번호 예약 알림, 역대 통계를 한 앱에 담았습니다.">
 <meta property="og:image" content="https://luckitsoft.github.io/kr/img/icon.png?v=119">
 <link rel="icon" href="./img/clover.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./img/icon.png?v=119">
@@ -240,6 +240,14 @@ section.band{padding:clamp(48px,6vw,80px) 0}
  .shot img{border-radius:14px}
 }
 
+@media(max-width:360px){.metric{padding:16px 10px}.metric strong{font-size:20px}}
+/* 판매점: 화면 네 장을 한 줄로 */
+.feat-card.full{grid-template-columns:1fr}
+.feat-card.full .feat-copy{max-width:760px}
+.shots4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.shots4 .shot{width:100%}
+@media(max-width:860px){.shots4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:470px;margin:0 auto}}
+
 /* ── 7 Filters Grid ── */
 .filter-grid{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;
@@ -268,7 +276,8 @@ section.band{padding:clamp(48px,6vw,80px) 0}
 }
 .wide-card strong{font-size:16px;color:var(--navy)}
 .wide-card small{color:var(--muted);font-size:13.5px}
-@media(max-width:860px){.wide-grid{grid-template-columns:1fr}}
+.wide-grid.even{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+@media(max-width:860px){.wide-grid,.wide-grid.even{grid-template-columns:1fr}}
 
 /* ── Trust / Engineering ── */
 .trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -343,6 +352,7 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
   <a class="brand" href="#"><img src="./img/clover.svg" alt=""><span class="wm">로또<b>LUC</b>K<i>it</i></span></a>
   <div class="nav-links">
    <a href="#features" class="hide-sm">주요 기능</a>
+   <a href="#shops" class="hide-sm">판매점 찾기</a>
    <a href="#filters" class="hide-sm">7종 필터</a>
    <a href="#devices" class="hide-sm">폴더블·태블릿</a>
    <a href="#faq" class="hide-sm">FAQ</a>
@@ -356,18 +366,19 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
   <div>
    <div class="app-badge">
     <img src="./img/icon.png?v=119" alt="로또LUCKit 아이콘">
-    <span>Android · iOS 앱 · <b>로또 번호 생성 · 당첨 확인</b></span>
+    <span>Android · iOS 앱 · <b>번호 생성 · 당첨 확인 · 판매점 찾기</b></span>
    </div>
    <h1>희귀 패턴을 걸러 내는<br><em>로또 번호 생성기</em>, 로또LUCKit</h1>
-   <p class="hero-lead">8,145,060개 전체 조합에서 원하는 패턴·범위 조건을 실시간으로 계산해 걸러 내고, 3D 추첨기 · OMR 미리보기 · QR 당첨 확인 · 역대 전 회차 통계 분석까지 한 앱에 담았습니다.</p>
+   <p class="hero-lead">전체 8,145,060개 조합에서 싫은 패턴을 걸러 내고 번호를 뽑습니다. 산 복권은 QR로 확인하고, 내 주변 판매점과 회차별 1등 판매점은 지도에서 찾아보세요. 예약해 두면 정한 요일과 시각에 번호를 뽑아 알려 드립니다.</p>
    <div class="hero-cta">
     <a class="btn btn-gold" href="#features">기능 자세히 보기</a>
     <a class="btn btn-glass" href="./privacy.html">개인정보처리방침</a>
     <a class="btn btn-glass" href="mailto:luckitsoft@gmail.com">개발자 문의</a>
    </div>
    <div class="hero-meta">
-    <span>✓ 기기 내 100% 로컬 보관</span>
-    <span>✓ 바형 · 폴더블 · 태블릿 지원</span>
+    <span>✓ 회원가입 없음</span>
+    <span>✓ 내 번호 기록은 기기에만 저장</span>
+    <span>✓ 폴더블 · 태블릿 지원</span>
    </div>
    <div class="store-badges" aria-label="앱 다운로드">
     <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.luckit.kr" target="_blank" rel="noopener">
@@ -389,10 +400,10 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
   </div>
   <div class="hero-visual">
    <div class="phone-frame">
-    <img src="./img/phone-main.png" alt="로또LUCKit 메인 화면 - 필터로 걸러낸 경우의 수와 최신 당첨번호" data-cap="메인 화면 · 7종 필터 기본 적용 및 최신 당첨번호">
+    <img src="./img/phone-main.png?v=142" width="1030" height="2100" alt="로또LUCKit 첫 화면. 필터로 걸러낸 경우의 수와 최신 당첨번호" data-cap="첫 화면 · 걸러낸 경우의 수와 최신 당첨번호">
    </div>
    <div class="phone-float">
-    <img src="./img/phone-machine.png" alt="로또LUCKit 3D 추첨기 화면" data-cap="WebGL 3D 추첨기 연출 화면">
+    <img src="./img/shop-near.png?v=142" width="1030" height="2100" alt="내 주변 로또 판매점 지도와 목록" data-cap="판매점 · 내 주변 로또 판매점">
    </div>
   </div>
  </div>
@@ -400,10 +411,10 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
 
 <div class="metrics">
  <div class="metrics-grid">
-  <div class="metric"><strong>8,145,060</strong><span>전체 6/45 조합 전수 필터링</span></div>
-  <div class="metric"><strong>7종 필터</strong><span>패턴 4종 + 범위 3종 + 포함·제외</span></div>
-  <div class="metric"><strong>QR · OMR</strong><span>복권 스캔 확인 &amp; 용지 마킹 가이드</span></div>
-  <div class="metric"><strong>전 회차 통계</strong><span>1회~최신 회차 패턴·출현 분석</span></div>
+  <div class="metric"><strong>8,145,060</strong><span>전체 조합을 7종 필터로 계산</span></div>
+  <div class="metric"><strong>판매점 지도</strong><span>내 주변 · 회차별 1등 · 전국 순위</span></div>
+  <div class="metric"><strong>QR · OMR</strong><span>복권 당첨 확인 &amp; 용지 마킹 안내</span></div>
+  <div class="metric"><strong>전 회차 통계</strong><span>1회부터 최신 회차까지 분석</span></div>
  </div>
 </div>
 
@@ -412,8 +423,8 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
   <div class="wrap">
    <div class="sec-head">
     <span class="eyebrow">CORE FEATURES</span>
-    <h2>번호 생성부터 당첨 확인·통계까지 한 번에</h2>
-    <p>이미지를 클릭하면 큰 화면으로 자세히 볼 수 있습니다.</p>
+    <h2>번호 뽑기부터 판매점 찾기, 당첨 확인까지</h2>
+    <p>그림을 누르면 크게 볼 수 있습니다.</p>
    </div>
 
    <div class="showcase">
@@ -430,12 +441,12 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
      </div>
      <div class="feat-media">
       <div class="shot">
-       <img src="./img/phone-filter.png" loading="lazy" alt="필터 제외 예시 펼침 화면" data-cap="필터별 제외 예시와 정확한 조합 비율 안내">
+       <img src="./img/phone-filter.png?v=142" width="1030" height="2100" loading="lazy" alt="필터를 펼쳐 제외 예시 번호와 제외 비율을 보는 화면" data-cap="필터마다 제외되는 예시와 정확한 비율">
        <span class="shot-cap">필터 제외 예시</span>
       </div>
       <div class="shot">
-       <img src="./img/phone-main.png" loading="lazy" alt="실시간 경우의 수 계산 메인 화면" data-cap="필터로 걸러낸 경우의 수 실시간 계산">
-       <span class="shot-cap">경우의 수 계산</span>
+       <img src="./img/phone-result.png?v=142" width="1030" height="2100" loading="lazy" alt="필터를 통과한 번호 다섯 게임이 나온 화면" data-cap="필터를 통과한 생성 번호 · 합계와 홀짝">
+       <span class="shot-cap">생성 번호</span>
       </div>
      </div>
     </article>
@@ -453,12 +464,44 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
      </div>
      <div class="feat-media">
       <div class="shot">
-       <img src="./img/phone-machine.png" loading="lazy" alt="3D 추첨기 화면" data-cap="실감 나는 3D 추첨기 연출">
+       <img src="./img/phone-machine.png?v=142" width="1030" height="2100" loading="lazy" alt="공이 섞이고 번호가 하나씩 나오는 3D 추첨기 화면" data-cap="3D 추첨기로 한 공씩 뽑기">
        <span class="shot-cap">3D 추첨기</span>
       </div>
       <div class="shot">
-       <img src="./img/phone-omr.png" loading="lazy" alt="OMR 미리보기 화면" data-cap="실제 복권 용지 격자 그대로 보여주는 OMR 미리보기">
+       <img src="./img/phone-omr.png?v=142" width="1030" height="2100" loading="lazy" alt="뽑힌 번호를 용지 모양에 표시한 OMR 미리보기 화면" data-cap="용지 모양 그대로 보여 주는 OMR 미리보기">
        <span class="shot-cap">OMR 미리보기</span>
+      </div>
+     </div>
+    </article>
+
+    <!-- 판매점 -->
+    <article class="feat-card full" id="shops">
+     <div class="feat-copy">
+      <h3>내 주변 로또 판매점과 1등 나온 판매점을 지도에서</h3>
+      <p>지금 있는 곳에서 가까운 판매점을 거리순으로 보여 줍니다. 한 곳을 고르면 지도에 점선과 거리가 나오고, 걸어가는 동안 거리가 바뀝니다.</p>
+      <ul class="feat-list">
+       <li><strong>내 주변</strong> · 가까운 순서로 보거나, [당첨순]을 눌러 1등이 나온 횟수 순서로 보기</li>
+       <li><strong>회차별 1등</strong> · 262회부터 최신 회차까지, 그 회차의 1등이 나온 판매점과 자동·수동 구분</li>
+       <li><strong>전국 순위</strong> · 1등이 한 번이라도 나온 전국 판매점을 횟수 순서로 보기</li>
+       <li>주소 복사, 전화번호가 있는 곳은 바로 전화 화면 열기</li>
+      </ul>
+     </div>
+     <div class="shots4">
+      <div class="shot">
+       <img src="./img/shop-near.png?v=142" width="1030" height="2100" loading="lazy" alt="내 주변 로또 판매점 지도와 거리순 목록" data-cap="내 주변 · 가까운 판매점과 거리">
+       <span class="shot-cap">내 주변</span>
+      </div>
+      <div class="shot">
+       <img src="./img/shop-near-card.png?v=142" width="1030" height="2100" loading="lazy" alt="고른 판매점까지 점선과 거리가 표시된 지도" data-cap="고른 판매점까지 점선과 거리">
+       <span class="shot-cap">판매점까지 거리</span>
+      </div>
+      <div class="shot">
+       <img src="./img/shop-round.png?v=142" width="1030" height="2100" loading="lazy" alt="1256회 1등이 나온 판매점 지도와 목록" data-cap="회차별 1등 · 1256회 1등이 나온 판매점">
+       <span class="shot-cap">회차별 1등</span>
+      </div>
+      <div class="shot">
+       <img src="./img/shop-rank.png?v=142" width="1030" height="2100" loading="lazy" alt="1등이 많이 나온 전국 판매점 순위" data-cap="전국 순위 · 1등이 많이 나온 판매점">
+       <span class="shot-cap">전국 순위</span>
       </div>
      </div>
     </article>
@@ -476,18 +519,41 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
      </div>
      <div class="feat-media">
       <div class="shot">
-       <img src="./img/phone-check.png" loading="lazy" alt="회차별 당첨조회 및 역대 대조 화면" data-cap="회차별 당첨조회 및 1~1255회 역대 전 회차 대조">
-       <span class="shot-cap">당첨조회 · 역대 대조</span>
+       <img src="./img/phone-qr.png?v=142" width="1030" height="2100" loading="lazy" alt="복권 QR을 스캔해 게임별 당첨 결과를 보는 화면" data-cap="복권 QR 스캔 · 게임별 당첨 결과">
+       <span class="shot-cap">QR 당첨 확인</span>
       </div>
       <div class="shot">
-       <img src="./img/phone-prize.png" loading="lazy" alt="회차별 당첨번호 및 1~5등 당첨금 상세 화면" data-cap="최신 회차 1~5등 당첨금 및 총 판매금액 상세">
+       <img src="./img/phone-prize.png?v=142" width="1030" height="2100" loading="lazy" alt="최신 회차의 등수별 당첨 게임 수와 당첨금 화면" data-cap="최신 회차 1~5등 당첨금과 총 판매금액">
        <span class="shot-cap">당첨금 상세</span>
       </div>
      </div>
     </article>
 
+    <!-- 번호 예약 · 알림 -->
+    <article class="feat-card rev" id="reserve">
+     <div class="feat-copy">
+      <h3>깜빡하는 날이 많다면 번호 예약</h3>
+      <p>요일과 시각, 게임 수를 정해 두면 그때마다 번호를 뽑아 당첨조회에 담아 두고 알림으로 알려 드립니다. 내가 맞춰 둔 필터를 그대로 씁니다.</p>
+      <ul class="feat-list">
+       <li>다음 추첨의 <strong>현재 1등 총 당첨금</strong>과 구매 마감까지 남은 시간 표시</li>
+       <li>추첨 전날 금요일 저녁 6시, 당첨번호 확인 토요일 저녁 8시 45분 알림</li>
+       <li>알림은 하나씩 따로 켜고 끌 수 있음</li>
+      </ul>
+     </div>
+     <div class="feat-media">
+      <div class="shot">
+       <img src="./img/phone-reserve.png?v=142" width="1030" height="2100" loading="lazy" alt="요일과 시각, 게임 수를 정하는 번호 예약 화면" data-cap="번호 예약 · 요일과 시각, 게임 수 정하기">
+       <span class="shot-cap">번호 예약</span>
+      </div>
+      <div class="shot">
+       <img src="./img/phone-mine.png?v=142" width="1030" height="2100" loading="lazy" alt="다음 추첨 정보와 회차별로 모은 내 번호 화면" data-cap="당첨조회·예약 · 다음 추첨과 내 번호">
+       <span class="shot-cap">당첨조회·예약</span>
+      </div>
+     </div>
+    </article>
+
     <!-- 4. 패턴분석 & 번호분석 -->
-    <article class="feat-card rev">
+    <article class="feat-card">
      <div class="feat-copy">
       <h3>회차별 패턴분석과 번호별 출현 통계</h3>
       <p>특정 회차의 실제 당첨번호가 내가 설정한 필터 조건을 통과하는지 항목별로 대조하고, 원하는 회차 구간의 번호별 출현 횟수·미출현 기간·동반 출현 쌍을 차트로 살펴봅니다.</p>
@@ -499,12 +565,12 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
      </div>
      <div class="feat-media">
       <div class="shot">
-       <img src="./img/phone-pattern.png" loading="lazy" alt="회차별 당첨번호 패턴분석 화면" data-cap="회차별 당첨번호와 내 선택 필터 대조">
-       <span class="shot-cap">회차별 패턴분석</span>
+       <img src="./img/phone-pattern.png?v=142" width="1030" height="2100" loading="lazy" alt="회차별 당첨번호를 필터와 대조한 패턴분석 화면" data-cap="회차별 당첨번호와 내 필터 대조">
+       <span class="shot-cap">패턴분석</span>
       </div>
       <div class="shot">
-       <img src="./img/phone-stats.png" loading="lazy" alt="번호별 출현 통계 및 차트 화면" data-cap="기간별 번호 출현 통계 및 차트">
-       <span class="shot-cap">번호별 통계</span>
+       <img src="./img/phone-stats.png?v=142" width="1030" height="2100" loading="lazy" alt="기간별 번호 출현 횟수를 보는 번호분석 화면" data-cap="기간별 번호 출현 통계">
+       <span class="shot-cap">번호분석</span>
       </div>
      </div>
     </article>
@@ -537,16 +603,26 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
    <div class="sec-head">
     <span class="eyebrow">RESPONSIVE DESIGN</span>
     <h2>바형 휴대폰부터 폴더블 · 태블릿까지 최적화</h2>
-    <p>화면 크기에 맞춰 자동으로 2단 레이아웃으로 전환되어, 넓은 화면에서도 필터 설정과 결과·역대 대조를 한눈에 볼 수 있습니다.</p>
+    <p>화면이 넓으면 자동으로 두 칸이 됩니다. 왔다 갔다 하지 않고 나란히 놓고 볼 수 있습니다.</p>
    </div>
    <div class="wide-grid">
     <div class="wide-card">
-     <img src="./img/tablet-main.png" loading="lazy" alt="태블릿 2단 메인 화면" data-cap="태블릿 16:9 대화면 2단 레이아웃">
-     <div><strong>태블릿 2단 레이아웃</strong><br><small>왼쪽 고정 필터 패널과 오른쪽 번호 생성·당첨번호 카드를 동시에 확인</small></div>
+     <img src="./img/tablet-main.png?v=142" width="1920" height="1200" loading="lazy" alt="태블릿 번호 생성 두 칸 화면" data-cap="태블릿 · 번호 생성">
+     <div><strong>태블릿 · 번호 생성</strong><br><small>왼쪽에서 필터를 맞추면 오른쪽에 바로 반영</small></div>
     </div>
     <div class="wide-card">
-     <img src="./img/fold-check.png" loading="lazy" alt="폴더블 펼침 당첨조회 2단 화면" data-cap="폴더블 펼침 화면 · 당첨조회와 역대 대조 나란히 보기">
-     <div><strong>폴더블 펼침 2단 화면</strong><br><small>왼쪽 회차별 보관 목록과 오른쪽 게임별 역대 전 회차 대조를 나란히 표시</small></div>
+     <img src="./img/fold-check.png?v=142" width="1720" height="1600" loading="lazy" alt="폴더블을 펼친 당첨조회 두 칸 화면" data-cap="폴더블 · 당첨조회·예약">
+     <div><strong>폴더블 · 당첨조회·예약</strong><br><small>왼쪽은 다음 추첨과 예약, 오른쪽은 회차별 내 번호</small></div>
+    </div>
+   </div>
+   <div class="wide-grid even">
+    <div class="wide-card">
+     <img src="./img/tablet-shop.png?v=142" width="1920" height="1200" loading="lazy" alt="태블릿 판매점 목록과 지도 화면" data-cap="태블릿 · 판매점">
+     <div><strong>태블릿 · 판매점</strong><br><small>목록과 큰 지도를 나란히</small></div>
+    </div>
+    <div class="wide-card">
+     <img src="./img/tablet-analysis.png?v=142" width="1920" height="1200" loading="lazy" alt="태블릿 분석 두 칸 화면" data-cap="태블릿 · 분석">
+     <div><strong>태블릿 · 분석</strong><br><small>왼쪽은 패턴분석, 오른쪽은 번호분석</small></div>
     </div>
    </div>
   </div>
@@ -567,7 +643,7 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
     <div class="trust-card">
      <div class="trust-ico">🔒</div>
      <h3>기기 내 로컬 보관</h3>
-     <p>생성 번호와 QR 기록은 내 스마트폰 안에만 저장되며, 카메라 QR 스캔 화면도 저장하거나 외부로 전송하지 않습니다.</p>
+     <p>생성 번호와 QR 기록은 내 스마트폰 안에만 저장되며, 카메라 QR 스캔 화면도 저장하거나 외부로 전송하지 않습니다. 위치는 판매점을 찾을 때만 쓰고 저장하지 않습니다.</p>
     </div>
     <div class="trust-card">
      <div class="trust-ico">⚖️</div>
@@ -592,6 +668,14 @@ dialog#lightbox::backdrop{background:rgba(9,14,34,.82);backdrop-filter:blur(4px)
     <details>
      <summary>QR 스캔을 쓰면 복권 사진이나 번호가 서버로 전송되나요?</summary>
      <p>전송되지 않습니다. 카메라 권한은 복권 QR 코드를 기기 안에서 즉시 읽을 때만 사용되며, 사진은 저장되지 않습니다. 중복 등록 방지용 식별자도 원본 주소 대신 해시(SHA-256) 값만 기기 내부에 보관합니다.</p>
+    </details>
+    <details>
+     <summary>판매점을 찾으려면 위치를 꼭 허용해야 하나요?</summary>
+     <p>아니요. 허용하지 않아도 지도를 옮겨 다른 지역의 판매점을 찾을 수 있고, 회차별 1등과 전국 순위도 그대로 볼 수 있습니다. 허용하면 판매점 메뉴를 쓰는 동안에만 위치를 확인하며, 저장하거나 개발자에게 보내지 않습니다. 지도는 카카오맵을 사용합니다.</p>
+    </details>
+    <details>
+     <summary>판매점 정보는 언제 기준인가요?</summary>
+     <p>판매점 목록은 2026년 8월 기준이라 그 뒤에 문을 열거나 닫은 곳은 다를 수 있습니다. 1등 횟수는 262회부터 센 것이며, 새 회차의 1등 판매점은 추첨 뒤 앱에서 자동으로 받아 옵니다. 1등이 많이 나온 판매점에서 산다고 당첨 확률이 높아지지는 않습니다.</p>
     </details>
     <details>
      <summary>저장한 내 번호와 당첨조회 기록은 어디에 보관되나요?</summary>
